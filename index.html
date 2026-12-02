@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>atoll.quest — Mercan</title>
   <meta name="description" content="A small sunlit island on the internet. Mercan — vibe-coding small web tools, collecting type, taking the long way around." />
-  <meta name="theme-color" content="#61AE42" />
+  <meta name="theme-color" content="#1D4ED8" />
   <meta property="og:title" content="atoll.quest — Mercan" />
   <meta property="og:description" content="A small sunlit island on the internet. Building small things, collecting type, taking the long way around." />
   <meta property="og:type" content="website" />
@@ -328,10 +328,27 @@
     }
 
     .clock {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      text-align: left;
       font-family: var(--font-mono);
       font-size: 11.5px;
       font-variant-numeric: tabular-nums;
       color: var(--ink-muted);
+      cursor: pointer;
+      transition: color 140ms var(--ease);
+    }
+
+    .clock:hover {
+      color: var(--ink);
+    }
+
+    .clock:focus-visible {
+      outline: 1.5px solid var(--ink);
+      outline-offset: 3px;
+      border-radius: 3px;
     }
 
     .swatches {
@@ -772,7 +789,7 @@
   </style>
 </head>
 <body>
-  <main class="atoll-sheet" id="sheet" data-edition="meadow">
+  <main class="atoll-sheet" id="sheet" data-edition="tide">
     <div class="container">
       <header class="topbar">
         <a class="brand" href="#top" aria-label="atoll.quest home">
@@ -780,38 +797,38 @@
         </a>
 
         <div class="topbar-right">
-          <span class="clock" id="clock">Istanbul</span>
+          <button class="clock" id="clock" type="button" title="Türkçe için tıkla" aria-label="Switch language to Turkish">Istanbul</button>
           <div class="swatches" role="group" aria-label="Print edition">
-            <button class="swatch" data-set="meadow" aria-label="Meadow print edition" aria-pressed="true" title="Meadow"></button>
-            <button class="swatch" data-set="daylight" aria-label="Daylight print edition" aria-pressed="false" title="Daylight"></button>
-            <button class="swatch" data-set="midnight" aria-label="Midnight print edition" aria-pressed="false" title="Midnight"></button>
-            <button class="swatch" data-set="lagoon" aria-label="Lagoon print edition" aria-pressed="false" title="Lagoon"></button>
+            <button class="swatch" data-set="tide" aria-label="Tide print edition" aria-pressed="true" title="Tide"></button>
             <button class="swatch" data-set="reef" aria-label="Reef print edition" aria-pressed="false" title="Reef"></button>
-            <button class="swatch" data-set="tide" aria-label="Tide print edition" aria-pressed="false" title="Tide"></button>
+            <button class="swatch" data-set="meadow" aria-label="Meadow print edition" aria-pressed="false" title="Meadow"></button>
+            <button class="swatch" data-set="lagoon" aria-label="Lagoon print edition" aria-pressed="false" title="Lagoon"></button>
             <button class="swatch" data-set="dusk" aria-label="Dusk print edition" aria-pressed="false" title="Dusk"></button>
+            <button class="swatch" data-set="midnight" aria-label="Midnight print edition" aria-pressed="false" title="Midnight"></button>
+            <button class="swatch" data-set="daylight" aria-label="Daylight print edition" aria-pressed="false" title="Daylight"></button>
           </div>
         </div>
       </header>
 
       <section class="hero" id="top">
         <div>
-          <h1 class="hero-title">A small sunlit island on the internet.</h1>
-          <p class="hero-copy">
+          <h1 class="hero-title" id="heroTitle">A small sunlit island on the internet.</h1>
+          <p class="hero-copy" id="heroCopy">
             <strong>Mercan.</strong><br />
             Building small things, collecting type,<br />
             taking the long way around.<br />
             Everything on this island is vibe-coded.
           </p>
-          <p class="atoll-gloss">
+          <p class="atoll-gloss" id="atollGloss">
             <strong>atoll</strong> <em>(n.)</em> — a ring-shaped coral reef enclosing a calm lagoon. <em>Mercan</em> means coral.
           </p>
         </div>
 
         <div class="coral-stage">
           <button class="coral-btn" id="atollBtn" type="button" aria-label="Switch print edition">
-            <img class="coral-img" id="atollHeroImg" src="assets/images/atoll-hero-dark.png" alt="atoll.quest seal" />
+            <img class="coral-img" id="atollHeroImg" src="assets/images/atoll-hero-light.png" alt="atoll.quest seal" />
           </button>
-          <span class="coral-caption" id="editionLabel">tap the atoll — meadow</span>
+          <span class="coral-caption" id="editionLabel">tap the atoll — tide</span>
         </div>
       </section>
 
@@ -824,12 +841,12 @@
                 <path d="M 5.4 26.6 V 8.6 A 3.2 3.2 0 0 1 8.6 5.4 H 23.4 A 3.2 3.2 0 0 1 26.6 8.6 V 23.4 A 3.2 3.2 0 0 1 23.4 26.6 H 13.8 A 2.4 2.4 0 0 1 11.4 24.2 V 13.8 A 2.4 2.4 0 0 1 13.8 11.4 H 18.6 A 2 2 0 0 1 20.6 13.4 V 16.4 A 1.6 1.6 0 0 1 19 18 H 16.6" />
               </svg>
             </div>
-            <p class="block-desc">
+            <p class="block-desc" id="bellekDesc">
               A quiet archive for bookmarks, fragments, and marginalia. Built for keeping what matters without the noise.
             </p>
           </div>
           <div class="block-foot">
-            <span>web &amp; browser extension</span>
+            <span id="bellekTag">web &amp; browser extension</span>
             <span>bellek.space</span>
           </div>
         </a>
@@ -838,36 +855,36 @@
           <div>
             <div class="block-head">
               <h2 class="block-title">coral.type</h2>
-              <img class="coral-card-mark" id="coralCardImg" src="assets/images/coral-red-transparent.png" alt="coral.type mark" />
+              <img class="coral-card-mark" id="coralCardImg" src="assets/images/coral-black-transparent.png" alt="coral.type mark" />
             </div>
-            <p class="block-desc">
+            <p class="block-desc" id="coralDesc">
               Swap the typeface of any website to something worth reading. Per-site rules, live specimen, zero tracking.
             </p>
           </div>
           <div class="block-foot">
-            <span>open-source extension</span>
-            <span>typography tool</span>
+            <span id="coralTagA">open-source extension</span>
+            <span id="coralTagB">typography tool</span>
           </div>
         </a>
       </section>
 
       <section class="notes-band" aria-label="Right now">
         <div>
-          <h2 class="notes-heading">Right now</h2>
-          <div class="notes-sub">notes from the shore</div>
+          <h2 class="notes-heading" id="notesHeading">Right now</h2>
+          <div class="notes-sub" id="notesSub">notes from the shore</div>
         </div>
         <ul class="notes-list">
           <li>
             <span class="note-dot" aria-hidden="true"></span>
-            <span>On repeat — <a href="https://open.spotify.com/track/7Lmf6vbhGpgC60KHIICkRX" target="_blank" rel="noreferrer">I’ll Be Lucky Someday</a>, Glen Campbell.</span>
+            <span id="note1">On repeat — <a href="https://open.spotify.com/track/7Lmf6vbhGpgC60KHIICkRX" target="_blank" rel="noreferrer">I’ll Be Lucky Someday</a>, Glen Campbell.</span>
           </li>
           <li>
             <span class="note-dot" aria-hidden="true"></span>
-            <span>Playing with soft serifs, daylight pigment, and quiet web tools.</span>
+            <span id="note2">Playing with soft serifs, daylight pigment, and quiet web tools.</span>
           </li>
           <li>
             <span class="note-dot" aria-hidden="true"></span>
-            <span>Tending bellek.space and coral.type from Istanbul.</span>
+            <span id="note3">Tending bellek.space and coral.type from Istanbul.</span>
           </li>
         </ul>
       </section>
@@ -881,7 +898,7 @@
         </nav>
 
         <div class="type-credit">
-          <img id="atollFoot" src="assets/images/atoll-mark-dark.png" alt="" aria-hidden="true" />
+          <img id="atollFoot" src="assets/images/atoll-mark-light.png" alt="" aria-hidden="true" />
           <span>Fraunces, Host Grotesk &amp; Mona Sans Mono</span>
         </div>
       </footer>
@@ -890,36 +907,109 @@
 
   <script>
     const EDITIONS = [
-      { id: "meadow", label: "meadow", atollHero: "assets/images/atoll-hero-dark.png", atollFoot: "assets/images/atoll-mark-dark.png", coralCard: "assets/images/coral-red-transparent.png" },
-      { id: "daylight", label: "daylight", atollHero: "assets/images/atoll-hero-dark.png", atollFoot: "assets/images/atoll-mark-dark.png", coralCard: "assets/images/coral-black-transparent.png" },
-      { id: "midnight", label: "midnight", atollHero: "assets/images/atoll-hero-light.png", atollFoot: "assets/images/atoll-mark-light.png", coralCard: "assets/images/coral-black-transparent.png" },
-      { id: "lagoon", label: "lagoon", atollHero: "assets/images/atoll-hero-dark.png", atollFoot: "assets/images/atoll-mark-dark.png", coralCard: "assets/images/coral-meadow-transparent.png" },
-      { id: "reef", label: "reef", atollHero: "assets/images/atoll-hero-dark.png", atollFoot: "assets/images/atoll-mark-dark.png", coralCard: "assets/images/coral-cream-transparent.png" },
-      { id: "tide", label: "tide", atollHero: "assets/images/atoll-hero-light.png", atollFoot: "assets/images/atoll-mark-light.png", coralCard: "assets/images/coral-black-transparent.png" },
-      { id: "dusk", label: "dusk", atollHero: "assets/images/atoll-hero-dark.png", atollFoot: "assets/images/atoll-mark-dark.png", coralCard: "assets/images/coral-red-transparent.png" }
+      { id: "tide", label: { en: "tide", tr: "gelgit" }, color: "#1D4ED8", atollHero: "assets/images/atoll-hero-light.png", atollFoot: "assets/images/atoll-mark-light.png", coralCard: "assets/images/coral-black-transparent.png" },
+      { id: "reef", label: { en: "reef", tr: "resif" }, color: "#F95A46", atollHero: "assets/images/atoll-hero-dark.png", atollFoot: "assets/images/atoll-mark-dark.png", coralCard: "assets/images/coral-cream-transparent.png" },
+      { id: "meadow", label: { en: "meadow", tr: "çayır" }, color: "#61AE42", atollHero: "assets/images/atoll-hero-dark.png", atollFoot: "assets/images/atoll-mark-dark.png", coralCard: "assets/images/coral-red-transparent.png" },
+      { id: "lagoon", label: { en: "lagoon", tr: "lagün" }, color: "#F8DC64", atollHero: "assets/images/atoll-hero-dark.png", atollFoot: "assets/images/atoll-mark-dark.png", coralCard: "assets/images/coral-meadow-transparent.png" },
+      { id: "dusk", label: { en: "dusk", tr: "alaca" }, color: "#C8B8F8", atollHero: "assets/images/atoll-hero-dark.png", atollFoot: "assets/images/atoll-mark-dark.png", coralCard: "assets/images/coral-red-transparent.png" },
+      { id: "midnight", label: { en: "midnight", tr: "gece" }, color: "#000000", atollHero: "assets/images/atoll-hero-light.png", atollFoot: "assets/images/atoll-mark-light.png", coralCard: "assets/images/coral-black-transparent.png" },
+      { id: "daylight", label: { en: "daylight", tr: "kâğıt" }, color: "#F3ECDA", atollHero: "assets/images/atoll-hero-dark.png", atollFoot: "assets/images/atoll-mark-dark.png", coralCard: "assets/images/coral-black-transparent.png" }
     ];
 
+    const COPY = {
+      en: {
+        city: "Istanbul",
+        clockTitle: "Türkçe için tıkla",
+        clockAria: "Switch language to Turkish",
+        heroTitle: "A small sunlit island on the internet.",
+        heroCopy: "<strong>Mercan.</strong><br />Building small things, collecting type,<br />taking the long way around.<br />Everything on this island is vibe-coded.",
+        atollGloss: "<strong>atoll</strong> <em>(n.)</em> — a ring-shaped coral reef enclosing a calm lagoon. <em>Mercan</em> means coral.",
+        tapPrefix: "tap the atoll — ",
+        bellekDesc: "A quiet archive for bookmarks, fragments, and marginalia. Built for keeping what matters without the noise.",
+        bellekTag: "web & browser extension",
+        coralDesc: "Swap the typeface of any website to something worth reading. Per-site rules, live specimen, zero tracking.",
+        coralTagA: "open-source extension",
+        coralTagB: "typography tool",
+        notesHeading: "Right now",
+        notesSub: "notes from the shore",
+        note1: 'On repeat — <a href="https://open.spotify.com/track/7Lmf6vbhGpgC60KHIICkRX" target="_blank" rel="noreferrer">I’ll Be Lucky Someday</a>, Glen Campbell.',
+        note2: "Playing with soft serifs, daylight pigment, and quiet web tools.",
+        note3: "Tending bellek.space and coral.type from Istanbul."
+      },
+      tr: {
+        city: "İstanbul",
+        clockTitle: "Switch to English",
+        clockAria: "Dili İngilizce yap",
+        heroTitle: "İnternette güneşli, küçük bir ada.",
+        heroCopy: "<strong>Mercan.</strong><br />Küçük şeyler üretiyor, yazı karakterleri biriktiriyorum.<br />Acele etmeden, dolaşa dolaşa.<br />Bu adadaki her şey vibe-coded.",
+        atollGloss: "<strong>atol</strong> <em>(i.)</em> — sakin bir lagünü çevreleyen halka biçiminde mercan resifi.",
+        tapPrefix: "atole dokun — ",
+        bellekDesc: "Yer imleri, parçalar ve kenar notları için sakin bir arşiv. Önemli olanı gürültüsüz saklamak için.",
+        bellekTag: "web & tarayıcı eklentisi",
+        coralDesc: "Herhangi bir sitenin yazı tipini okumaya değer bir fontla değiştir. Site bazlı kurallar, canlı önizleme, sıfır takip.",
+        coralTagA: "açık kaynak eklenti",
+        coralTagB: "tipografi aracı",
+        notesHeading: "Şu sıralar",
+        notesSub: "kıyıdan notlar",
+        note1: 'Döngüde — <a href="https://open.spotify.com/track/7Lmf6vbhGpgC60KHIICkRX" target="_blank" rel="noreferrer">I’ll Be Lucky Someday</a>, Glen Campbell.',
+        note2: "Yumuşak serifler, gün ışığı renkleri ve sakin web araçlarıyla uğraşıyorum.",
+        note3: "İstanbul’dan bellek.space ve coral.type ile ilgileniyorum."
+      }
+    };
+
     const sheet = document.getElementById("sheet");
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
     const atollBtn = document.getElementById("atollBtn");
     const atollHeroImg = document.getElementById("atollHeroImg");
     const atollFoot = document.getElementById("atollFoot");
     const coralCardImg = document.getElementById("coralCardImg");
     const editionLabel = document.getElementById("editionLabel");
     const swatches = Array.from(document.querySelectorAll(".swatch"));
+    const clockEl = document.getElementById("clock");
 
     let index = 0;
+    let lang = "en";
+
+    function updateEditionLabel() {
+      const ed = EDITIONS[index];
+      editionLabel.textContent = COPY[lang].tapPrefix + ed.label[lang];
+    }
 
     function applyEdition(nextIndex) {
       index = (nextIndex + EDITIONS.length) % EDITIONS.length;
       const ed = EDITIONS[index];
       sheet.setAttribute("data-edition", ed.id);
+      if (themeColorMeta) themeColorMeta.setAttribute("content", ed.color);
       atollHeroImg.src = ed.atollHero;
       atollFoot.src = ed.atollFoot;
       coralCardImg.src = ed.coralCard;
-      editionLabel.textContent = "tap the atoll — " + ed.label;
+      updateEditionLabel();
       swatches.forEach((btn) => {
         btn.setAttribute("aria-pressed", String(btn.dataset.set === ed.id));
       });
+    }
+
+    function applyLanguage(nextLang) {
+      lang = nextLang;
+      const t = COPY[lang];
+      document.documentElement.lang = lang;
+      document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroCopy").innerHTML = t.heroCopy;
+      document.getElementById("atollGloss").innerHTML = t.atollGloss;
+      document.getElementById("bellekDesc").textContent = t.bellekDesc;
+      document.getElementById("bellekTag").textContent = t.bellekTag;
+      document.getElementById("coralDesc").textContent = t.coralDesc;
+      document.getElementById("coralTagA").textContent = t.coralTagA;
+      document.getElementById("coralTagB").textContent = t.coralTagB;
+      document.getElementById("notesHeading").textContent = t.notesHeading;
+      document.getElementById("notesSub").textContent = t.notesSub;
+      document.getElementById("note1").innerHTML = t.note1;
+      document.getElementById("note2").textContent = t.note2;
+      document.getElementById("note3").textContent = t.note3;
+      clockEl.title = t.clockTitle;
+      clockEl.setAttribute("aria-label", t.clockAria);
+      updateEditionLabel();
+      updateClock();
     }
 
     atollBtn.addEventListener("click", () => applyEdition(index + 1));
@@ -931,8 +1021,12 @@
       });
     });
 
+    clockEl.addEventListener("click", () => {
+      applyLanguage(lang === "en" ? "tr" : "en");
+    });
+
     function updateClock() {
-      const el = document.getElementById("clock");
+      const city = COPY[lang].city;
       try {
         const time = new Intl.DateTimeFormat("en-GB", {
           timeZone: "Europe/Istanbul",
@@ -940,9 +1034,9 @@
           minute: "2-digit",
           hour12: false
         }).format(new Date());
-        el.textContent = "Istanbul " + time;
+        clockEl.textContent = city + " " + time;
       } catch {
-        el.textContent = "Istanbul";
+        clockEl.textContent = city;
       }
     }
     updateClock();
