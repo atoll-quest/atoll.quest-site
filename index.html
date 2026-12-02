@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>atoll.quest — Mercan</title>
+  <meta name="description" content="A small sunlit island on the internet. Mercan — vibe-coding small web tools, collecting type, taking the long way around." />
+  <meta name="theme-color" content="#61AE42" />
+  <meta property="og:title" content="atoll.quest — Mercan" />
+  <meta property="og:description" content="A small sunlit island on the internet. Building small things, collecting type, taking the long way around." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://atoll.quest/" />
+  <meta property="og:image" content="https://atoll.quest/assets/images/atoll-logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="assets/images/atoll-logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,wght@0,9..144,100,400..600;1,9..144,100,400..600&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: "Host Grotesk";
+      src: url("assets/fonts/HostGrotesk-VariableFont_wght.ttf") format("truetype");
+      font-weight: 300 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Host Grotesk";
+      src: url("assets/fonts/HostGrotesk-Italic-VariableFont_wght.ttf") format("truetype");
+      font-weight: 300 800;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Mona Sans Mono";
+      src: url("assets/fonts/MonaSansMonoVF.ttf") format("truetype");
+      font-weight: 300 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --font-display: "Fraunces", Georgia, serif;
+      --display-weight: 500;
+      --display-tracking: -0.028em;
+      --display-leading: 0.96;
+      --font-sans: "Host Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "Mona Sans Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Default Edition: Meadow (exact green from coral-green.jpg) */
+      --sheet: #61AE42;
+      --ink: #111111;
+      --ink-muted: rgba(17, 17, 17, 0.68);
+      --rule: rgba(17, 17, 17, 0.22);
+
+      --block-a-bg: #FAF0B2;
+      --block-a-ink: #111111;
+      --block-a-muted: rgba(17, 17, 17, 0.72);
+      --block-a-border: transparent;
+
+      --block-b-bg: #F6F5F4;
+      --block-b-ink: #111111;
+      --block-b-muted: rgba(17, 17, 17, 0.68);
+      --block-b-border: transparent;
+
+      --notes-bg: #111111;
+      --notes-ink: #F6F5F4;
+      --notes-muted: rgba(246, 245, 244, 0.68);
+      --notes-accent: #FAF0B2;
+
+      --stamp: #F95A46;
+    }
+
+    [data-edition="daylight"] {
+      --sheet: #F3ECDA;
+      --ink: #161412;
+      --ink-muted: rgba(22, 20, 18, 0.66);
+      --rule: rgba(22, 20, 18, 0.16);
+
+      --block-a-bg: #1D4ED8;
+      --block-a-ink: #F6F5F4;
+      --block-a-muted: rgba(246, 245, 244, 0.8);
+      --block-a-border: transparent;
+
+      --block-b-bg: #F95A46;
+      --block-b-ink: #161412;
+      --block-b-muted: rgba(22, 20, 18, 0.78);
+      --block-b-border: transparent;
+
+      --notes-bg: #EFE4C4;
+      --notes-ink: #161412;
+      --notes-muted: rgba(22, 20, 18, 0.68);
+      --notes-accent: #F95A46;
+      --notes-border: rgba(22, 20, 18, 0.14);
+
+      --stamp: #F95A46;
+    }
+
+    [data-edition="midnight"] {
+      --sheet: #000000;
+      --ink: #F5F2EA;
+      --ink-muted: rgba(245, 242, 234, 0.66);
+      --rule: rgba(245, 242, 234, 0.16);
+
+      --block-a-bg: #101010;
+      --block-a-ink: #F5F2EA;
+      --block-a-muted: rgba(245, 242, 234, 0.68);
+      --block-a-border: rgba(245, 242, 234, 0.14);
+
+      --block-b-bg: #F95A46;
+      --block-b-ink: #000000;
+      --block-b-muted: rgba(0, 0, 0, 0.76);
+      --block-b-border: transparent;
+
+      --notes-bg: #0C0C0C;
+      --notes-ink: #F5F2EA;
+      --notes-muted: rgba(245, 242, 234, 0.62);
+      --notes-accent: #F95A46;
+
+      --stamp: #F95A46;
+    }
+
+    [data-edition="lagoon"] {
+      --sheet: #F8DC64;
+      --ink: #111111;
+      --ink-muted: rgba(17, 17, 17, 0.68);
+      --rule: rgba(17, 17, 17, 0.2);
+
+      --block-a-bg: #1D4ED8;
+      --block-a-ink: #F6F5F4;
+      --block-a-muted: rgba(246, 245, 244, 0.8);
+      --block-a-border: transparent;
+
+      --block-b-bg: #61AE42;
+      --block-b-ink: #111111;
+      --block-b-muted: rgba(17, 17, 17, 0.74);
+      --block-b-border: transparent;
+
+      --notes-bg: #F95A46;
+      --notes-ink: #111111;
+      --notes-muted: rgba(17, 17, 17, 0.74);
+      --notes-accent: #F8DC64;
+
+      --stamp: #1D4ED8;
+    }
+
+    [data-edition="reef"] {
+      --sheet: #F95A46;
+      --ink: #111111;
+      --ink-muted: rgba(17, 17, 17, 0.7);
+      --rule: rgba(17, 17, 17, 0.2);
+
+      --block-a-bg: #FAF0B2;
+      --block-a-ink: #111111;
+      --block-a-muted: rgba(17, 17, 17, 0.74);
+      --block-a-border: transparent;
+
+      --block-b-bg: #111111;
+      --block-b-ink: #FAF0B2;
+      --block-b-muted: rgba(250, 240, 178, 0.76);
+      --block-b-border: transparent;
+
+      --notes-bg: #F6F5F4;
+      --notes-ink: #111111;
+      --notes-muted: rgba(17, 17, 17, 0.65);
+      --notes-accent: #F95A46;
+
+      --stamp: #111111;
+    }
+
+    [data-edition="tide"] {
+      --sheet: #1D4ED8;
+      --ink: #F6F5F4;
+      --ink-muted: rgba(246, 245, 244, 0.72);
+      --rule: rgba(246, 245, 244, 0.22);
+
+      --block-a-bg: #F8DC64;
+      --block-a-ink: #111111;
+      --block-a-muted: rgba(17, 17, 17, 0.74);
+      --block-a-border: transparent;
+
+      --block-b-bg: #F95A46;
+      --block-b-ink: #111111;
+      --block-b-muted: rgba(17, 17, 17, 0.76);
+      --block-b-border: transparent;
+
+      --notes-bg: #0D2266;
+      --notes-ink: #F6F5F4;
+      --notes-muted: rgba(246, 245, 244, 0.68);
+      --notes-accent: #F8DC64;
+
+      --stamp: #FAF0B2;
+    }
+
+    [data-edition="dusk"] {
+      --sheet: #C8B8F8;
+      --ink: #111111;
+      --ink-muted: rgba(17, 17, 17, 0.68);
+      --rule: rgba(17, 17, 17, 0.18);
+
+      --block-a-bg: #61AE42;
+      --block-a-ink: #111111;
+      --block-a-muted: rgba(17, 17, 17, 0.74);
+      --block-a-border: transparent;
+
+      --block-b-bg: #FAF0B2;
+      --block-b-ink: #111111;
+      --block-b-muted: rgba(17, 17, 17, 0.72);
+      --block-b-border: transparent;
+
+      --notes-bg: #1A1423;
+      --notes-ink: #F6F5F4;
+      --notes-muted: rgba(246, 245, 244, 0.66);
+      --notes-accent: #C8B8F8;
+
+      --stamp: #F95A46;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .atoll-sheet {
+      position: relative;
+      min-height: 100vh;
+      background: var(--sheet);
+      color: var(--ink);
+      border-radius: var(--radius, 0px);
+      transition: background-color 260ms var(--ease), color 260ms var(--ease);
+      overflow: hidden;
+    }
+
+    .atoll-sheet::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("assets/images/atoll-pattern-ink.png");
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      mix-blend-mode: multiply;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 320ms var(--ease);
+    }
+
+    .atoll-sheet::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 220px 220px;
+      mix-blend-mode: multiply;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 320ms var(--ease);
+    }
+
+    [data-edition="daylight"].atoll-sheet::before {
+      opacity: 0.13;
+    }
+
+    [data-edition="daylight"].atoll-sheet::after {
+      opacity: 0.09;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 28px 36px;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .atoll-mark {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      transition: transform 320ms var(--ease);
+    }
+
+    .brand:hover .atoll-mark {
+      transform: rotate(-14deg);
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: var(--display-weight);
+      font-size: 24px;
+      line-height: 1;
+      letter-spacing: var(--display-tracking);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .clock {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-muted);
+    }
+
+    .swatches {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      padding: 0;
+      cursor: pointer;
+      transition: transform 160ms var(--ease);
+      position: relative;
+    }
+
+    .swatch:hover {
+      transform: scale(1.16);
+    }
+
+    .swatch[aria-pressed="true"] {
+      box-shadow: 0 0 0 2px var(--sheet), 0 0 0 3.5px var(--ink);
+    }
+
+    .swatch[data-set="meadow"] { background: #61AE42; }
+    .swatch[data-set="daylight"] { background: #F3ECDA; }
+    .swatch[data-set="midnight"] { background: #111111; }
+    .swatch[data-set="lagoon"] { background: #F8DC64; }
+    .swatch[data-set="reef"] { background: #F95A46; }
+    .swatch[data-set="tide"] { background: #1D4ED8; }
+    .swatch[data-set="dusk"] { background: #C8B8F8; }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(190px, 0.65fr);
+      gap: 28px;
+      align-items: center;
+      padding: 40px 0 36px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(46px, 7.6vw, 76px);
+      font-weight: var(--display-weight);
+      line-height: var(--display-leading);
+      letter-spacing: var(--display-tracking);
+      margin: 0 0 24px;
+    }
+
+    .hero-copy {
+      font-size: 16.5px;
+      line-height: 1.58;
+      max-width: 44ch;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .hero-copy strong {
+      font-weight: 600;
+    }
+
+    .hero-sub {
+      margin: 14px 0 0;
+      font-size: 14.5px;
+      line-height: 1.55;
+      max-width: 42ch;
+      color: var(--ink-muted);
+    }
+
+    .atoll-gloss {
+      margin: 18px 0 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+      max-width: 44ch;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    .atoll-gloss strong {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 15px;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .atoll-gloss em {
+      font-style: italic;
+    }
+
+    /* Interactive Coral */
+    .coral-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .coral-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      display: block;
+      width: 100%;
+      max-width: 210px;
+      transition: transform 280ms var(--ease);
+    }
+
+    .coral-btn:hover {
+      transform: translateY(-2px) rotate(-8deg);
+    }
+
+    .coral-btn:active {
+      transform: scale(0.96) rotate(-14deg);
+    }
+
+    .coral-btn:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 6px;
+      border-radius: 6px;
+    }
+
+    .coral-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    [data-edition="lagoon"] .coral-img {
+      mix-blend-mode: multiply;
+    }
+
+    .coral-caption {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      letter-spacing: -0.01em;
+    }
+
+    /* Pigment Blocks (Things on the island) */
+    .island-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .pigment-block {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      padding: 24px 24px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background-color 260ms var(--ease), color 260ms var(--ease), transform 180ms var(--ease);
+    }
+
+    .pigment-block:hover {
+      transform: translateY(-2px);
+    }
+
+    .block-a {
+      background: var(--block-a-bg);
+      color: var(--block-a-ink);
+      border: 1px solid var(--block-a-border);
+    }
+
+    .block-b {
+      background: var(--block-b-bg);
+      color: var(--block-b-ink);
+      border: 1px solid var(--block-b-border);
+    }
+
+    .block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .block-title {
+      font-family: var(--font-display);
+      font-weight: var(--display-weight);
+      font-size: 32px;
+      line-height: 1;
+      margin: 0;
+      letter-spacing: var(--display-tracking);
+    }
+
+    .block-mark {
+      width: 24px;
+      height: 24px;
+      flex: none;
+      opacity: 0.9;
+    }
+
+    .coral-card-mark {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      flex: none;
+    }
+
+    .block-desc {
+      margin: 10px 0 0;
+      font-size: 14.5px;
+      line-height: 1.5;
+      max-width: 34ch;
+    }
+
+    .block-a .block-desc { color: var(--block-a-muted); }
+    .block-b .block-desc { color: var(--block-b-muted); }
+
+    .block-foot {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.72;
+    }
+
+    .specimen-strip {
+      font-family: var(--font-display);
+      font-size: 20px;
+      letter-spacing: 0.02em;
+      opacity: 0.9;
+    }
+
+    /* Living Notes Band */
+    .notes-band {
+      background: var(--notes-bg);
+      color: var(--notes-ink);
+      border: 1px solid var(--notes-border, transparent);
+      border-radius: 8px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: minmax(140px, 0.42fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+      transition: background-color 260ms var(--ease), color 260ms var(--ease);
+    }
+
+    .notes-heading {
+      font-family: var(--font-display);
+      font-weight: var(--display-weight);
+      font-size: 28px;
+      line-height: 1.05;
+      letter-spacing: var(--display-tracking);
+      margin: 0;
+    }
+
+    .notes-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--notes-muted);
+      margin-top: 8px;
+    }
+
+    .notes-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .notes-list li {
+      display: grid;
+      grid-template-columns: 10px minmax(0, 1fr);
+      gap: 12px;
+      align-items: baseline;
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+
+    .notes-list a {
+      color: var(--notes-ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--notes-accent);
+      padding-bottom: 1px;
+      transition: opacity 140ms var(--ease);
+    }
+
+    .notes-list a:hover {
+      opacity: 0.78;
+    }
+
+    .note-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--notes-accent);
+      transform: translateY(-2px);
+    }
+
+    /* Footer / Colophon */
+    .colophon {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .elsewhere {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .elsewhere a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 1px;
+      transition: border-color 140ms var(--ease);
+    }
+
+    .elsewhere a:hover {
+      border-bottom-color: var(--ink);
+    }
+
+    .type-credit {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .type-credit img {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 20px 18px 28px;
+      }
+      .topbar {
+        flex-wrap: wrap;
+        align-items: center;
+        row-gap: 6px;
+        padding-bottom: 14px;
+      }
+      .brand-name {
+        font-size: 22px;
+      }
+      .topbar-right {
+        display: contents;
+      }
+      .swatches {
+        order: 1;
+        gap: 6px;
+      }
+      .swatch {
+        width: 14px;
+        height: 14px;
+      }
+      .clock {
+        order: 2;
+        flex-basis: 100%;
+        font-size: 11px;
+      }
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 24px 0 24px;
+        gap: 20px;
+      }
+      .hero-title {
+        font-size: 42px;
+        margin-bottom: 16px;
+      }
+      .hero-copy {
+        font-size: 15.5px;
+      }
+      .coral-stage {
+        order: -1;
+      }
+      .coral-btn {
+        max-width: 156px;
+      }
+      .island-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .pigment-block {
+        padding: 20px;
+        gap: 16px;
+      }
+      .block-title {
+        font-size: 28px;
+      }
+      .notes-band {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 14px;
+      }
+      .colophon {
+        margin-top: 22px;
+        gap: 14px;
+      }
+      .elsewhere {
+        gap: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="atoll-sheet" id="sheet" data-edition="meadow">
+    <div class="container">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="atoll.quest home">
+          <span class="brand-name">atoll.quest</span>
+        </a>
+
+        <div class="topbar-right">
+          <span class="clock" id="clock">Istanbul</span>
+          <div class="swatches" role="group" aria-label="Print edition">
+            <button class="swatch" data-set="meadow" aria-label="Meadow print edition" aria-pressed="true" title="Meadow"></button>
+            <button class="swatch" data-set="daylight" aria-label="Daylight print edition" aria-pressed="false" title="Daylight"></button>
+            <button class="swatch" data-set="midnight" aria-label="Midnight print edition" aria-pressed="false" title="Midnight"></button>
+            <button class="swatch" data-set="lagoon" aria-label="Lagoon print edition" aria-pressed="false" title="Lagoon"></button>
+            <button class="swatch" data-set="reef" aria-label="Reef print edition" aria-pressed="false" title="Reef"></button>
+            <button class="swatch" data-set="tide" aria-label="Tide print edition" aria-pressed="false" title="Tide"></button>
+            <button class="swatch" data-set="dusk" aria-label="Dusk print edition" aria-pressed="false" title="Dusk"></button>
+          </div>
+        </div>
+      </header>
+
+      <section class="hero" id="top">
+        <div>
+          <h1 class="hero-title">A small sunlit island on the internet.</h1>
+          <p class="hero-copy">
+            <strong>Mercan.</strong><br />
+            Building small things, collecting type, taking the long way around.<br />
+            Everything on this island is vibe-coded.
+          </p>
+          <p class="atoll-gloss">
+            <strong>atoll</strong> <em>(n.)</em> — a ring-shaped coral reef enclosing a calm lagoon. <em>Mercan</em> means coral.
+          </p>
+        </div>
+
+        <div class="coral-stage">
+          <button class="coral-btn" id="atollBtn" type="button" aria-label="Switch print edition">
+            <img class="coral-img" id="atollHeroImg" src="assets/images/atoll-hero-dark.png" alt="atoll.quest seal" />
+          </button>
+          <span class="coral-caption" id="editionLabel">tap the atoll — meadow</span>
+        </div>
+      </section>
+
+      <section class="island-grid" aria-label="Things on the island">
+        <a class="pigment-block block-a" href="https://bellek.space" target="_blank" rel="noreferrer">
+          <div>
+            <div class="block-head">
+              <h2 class="block-title">bellek.space</h2>
+              <svg class="block-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M 5.4 26.6 V 8.6 A 3.2 3.2 0 0 1 8.6 5.4 H 23.4 A 3.2 3.2 0 0 1 26.6 8.6 V 23.4 A 3.2 3.2 0 0 1 23.4 26.6 H 13.8 A 2.4 2.4 0 0 1 11.4 24.2 V 13.8 A 2.4 2.4 0 0 1 13.8 11.4 H 18.6 A 2 2 0 0 1 20.6 13.4 V 16.4 A 1.6 1.6 0 0 1 19 18 H 16.6" />
+              </svg>
+            </div>
+            <p class="block-desc">
+              A quiet archive for bookmarks, fragments, and marginalia. Built for keeping what matters without the noise.
+            </p>
+          </div>
+          <div class="block-foot">
+            <span>web &amp; browser extension</span>
+            <span>bellek.space</span>
+          </div>
+        </a>
+
+        <a class="pigment-block block-b" href="https://github.com/doame/peartype" target="_blank" rel="noreferrer">
+          <div>
+            <div class="block-head">
+              <h2 class="block-title">coral.type</h2>
+              <img class="coral-card-mark" id="coralCardImg" src="assets/images/coral-red-transparent.png" alt="coral.type mark" />
+            </div>
+            <p class="block-desc">
+              Swap the typeface of any website to something worth reading. Per-site rules, live specimen, zero tracking.
+            </p>
+          </div>
+          <div class="block-foot">
+            <span>open-source extension</span>
+            <span>typography tool</span>
+          </div>
+        </a>
+      </section>
+
+      <section class="notes-band" aria-label="Right now">
+        <div>
+          <h2 class="notes-heading">Right now</h2>
+          <div class="notes-sub">notes from the shore</div>
+        </div>
+        <ul class="notes-list">
+          <li>
+            <span class="note-dot" aria-hidden="true"></span>
+            <span>On repeat — <a href="https://open.spotify.com/track/7Lmf6vbhGpgC60KHIICkRX" target="_blank" rel="noreferrer">I’ll Be Lucky Someday</a>, Glen Campbell.</span>
+          </li>
+          <li>
+            <span class="note-dot" aria-hidden="true"></span>
+            <span>Playing with soft serifs, daylight pigment, and quiet web tools.</span>
+          </li>
+          <li>
+            <span class="note-dot" aria-hidden="true"></span>
+            <span>Tending bellek.space and coral.type from Istanbul.</span>
+          </li>
+        </ul>
+      </section>
+
+      <footer class="colophon">
+        <nav class="elsewhere" aria-label="Elsewhere">
+          <a href="https://github.com/atoll-quest" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://letterboxd.com/doamercan/" target="_blank" rel="noreferrer">Letterboxd</a>
+          <a href="https://passportdex.com/armut" target="_blank" rel="noreferrer">Passportdex</a>
+          <a href="https://bellek.space" target="_blank" rel="noreferrer">Bellek</a>
+        </nav>
+
+        <div class="type-credit">
+          <img id="atollFoot" src="assets/images/atoll-mark-dark.png" alt="" aria-hidden="true" />
+          <span>Fraunces, Host Grotesk &amp; Mona Sans Mono</span>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    const EDITIONS = [
+      { id: "meadow", label: "meadow", atollHero: "assets/images/atoll-hero-dark.png", atollFoot: "assets/images/atoll-mark-dark.png", coralCard: "assets/images/coral-red-transparent.png" },
+      { id: "daylight", label: "daylight", atollHero: "assets/images/atoll-hero-dark.png", atollFoot: "assets/images/atoll-mark-dark.png", coralCard: "assets/images/coral-black-transparent.png" },
+      { id: "midnight", label: "midnight", atollHero: "assets/images/atoll-hero-light.png", atollFoot: "assets/images/atoll-mark-light.png", coralCard: "assets/images/coral-black-transparent.png" },
+      { id: "lagoon", label: "lagoon", atollHero: "assets/images/atoll-hero-dark.png", atollFoot: "assets/images/atoll-mark-dark.png", coralCard: "assets/images/coral-meadow-transparent.png" },
+      { id: "reef", label: "reef", atollHero: "assets/images/atoll-hero-dark.png", atollFoot: "assets/images/atoll-mark-dark.png", coralCard: "assets/images/coral-cream-transparent.png" },
+      { id: "tide", label: "tide", atollHero: "assets/images/atoll-hero-light.png", atollFoot: "assets/images/atoll-mark-light.png", coralCard: "assets/images/coral-black-transparent.png" },
+      { id: "dusk", label: "dusk", atollHero: "assets/images/atoll-hero-dark.png", atollFoot: "assets/images/atoll-mark-dark.png", coralCard: "assets/images/coral-red-transparent.png" }
+    ];
+
+    const sheet = document.getElementById("sheet");
+    const atollBtn = document.getElementById("atollBtn");
+    const atollHeroImg = document.getElementById("atollHeroImg");
+    const atollFoot = document.getElementById("atollFoot");
+    const coralCardImg = document.getElementById("coralCardImg");
+    const editionLabel = document.getElementById("editionLabel");
+    const swatches = Array.from(document.querySelectorAll(".swatch"));
+
+    let index = 0;
+
+    function applyEdition(nextIndex) {
+      index = (nextIndex + EDITIONS.length) % EDITIONS.length;
+      const ed = EDITIONS[index];
+      sheet.setAttribute("data-edition", ed.id);
+      atollHeroImg.src = ed.atollHero;
+      atollFoot.src = ed.atollFoot;
+      coralCardImg.src = ed.coralCard;
+      editionLabel.textContent = "tap the atoll — " + ed.label;
+      swatches.forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.set === ed.id));
+      });
+    }
+
+    atollBtn.addEventListener("click", () => applyEdition(index + 1));
+
+    swatches.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const found = EDITIONS.findIndex((e) => e.id === btn.dataset.set);
+        if (found !== -1) applyEdition(found);
+      });
+    });
+
+    function updateClock() {
+      const el = document.getElementById("clock");
+      try {
+        const time = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Europe/Istanbul",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        }).format(new Date());
+        el.textContent = "Istanbul " + time;
+      } catch {
+        el.textContent = "Istanbul";
+      }
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+  </script>
+</body>
+</html>
