@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>atoll.quest — Mercan</title>
   <meta name="description" content="A small sunlit island on the internet. Mercan — vibe-coding small web tools, collecting type, taking the long way around." />
   <meta name="theme-color" content="#02030a" />
@@ -182,6 +182,9 @@
     html, body {
       margin: 0;
       padding: 0;
+      min-height: 100%;
+      background: var(--sheet);
+      overscroll-behavior-y: none;
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
@@ -190,18 +193,22 @@
     .atoll-sheet {
       position: relative;
       min-height: 100vh;
+      min-height: 100dvh;
       background: var(--sheet);
       color: var(--ink);
       border-radius: var(--radius, 0px);
       transition: background-color 260ms var(--ease), color 260ms var(--ease);
-      overflow: hidden;
+      overflow-x: hidden;
     }
 
     .elaris-canvas {
       position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100lvh;
+      min-height: 100%;
       display: block;
       pointer-events: none;
       opacity: 0;
@@ -234,9 +241,12 @@
 
     .bg-video {
       position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100lvh;
+      min-height: 100%;
       object-fit: cover;
       display: block;
       pointer-events: none;
@@ -257,7 +267,7 @@
       z-index: 1;
       max-width: 980px;
       margin: 0 auto;
-      padding: 28px 28px 36px;
+      padding: calc(28px + env(safe-area-inset-top)) 28px calc(36px + env(safe-area-inset-bottom));
     }
 
     /* Top bar */
@@ -694,7 +704,7 @@
 
     @media (max-width: 640px) {
       .container {
-        padding: 20px 18px 28px;
+        padding: calc(18px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));
       }
       .topbar {
         flex-wrap: wrap;
@@ -965,6 +975,8 @@
       index = (nextIndex + EDITIONS.length) % EDITIONS.length;
       const ed = EDITIONS[index];
       sheet.setAttribute("data-edition", ed.id);
+      document.documentElement.style.backgroundColor = ed.color;
+      document.body.style.backgroundColor = ed.color;
       if (themeColorMeta) themeColorMeta.setAttribute("content", ed.color);
       atollHeroImg.src = ed.atollHero;
       atollFoot.src = ed.atollFoot;
@@ -1311,8 +1323,9 @@
 
       function resize() {
         const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-        const w = Math.max(1, Math.floor(window.innerWidth * dpr));
-        const h = Math.max(1, Math.floor(window.innerHeight * dpr));
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(1, Math.floor((rect.width || window.innerWidth) * dpr));
+        const h = Math.max(1, Math.floor((rect.height || window.innerHeight) * dpr));
         if (canvas.width !== w || canvas.height !== h) {
           canvas.width = w;
           canvas.height = h;
