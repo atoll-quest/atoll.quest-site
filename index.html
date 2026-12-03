@@ -244,6 +244,31 @@
       --stamp: #6a9bd8;
     }
 
+    [data-edition="ripple"] {
+      --sheet: #0B0416;
+      --ink: #F5F2FF;
+      --ink-muted: rgba(235, 230, 255, 0.78);
+      --rule: rgba(220, 214, 255, 0.22);
+
+      --block-a-bg: rgba(16, 7, 34, 0.64);
+      --block-a-ink: #F5F2FF;
+      --block-a-muted: rgba(235, 230, 255, 0.8);
+      --block-a-border: rgba(200, 194, 255, 0.22);
+
+      --block-b-bg: rgba(235, 232, 255, 0.92);
+      --block-b-ink: #140928;
+      --block-b-muted: rgba(20, 9, 40, 0.74);
+      --block-b-border: transparent;
+
+      --notes-bg: rgba(12, 5, 26, 0.68);
+      --notes-ink: #F5F2FF;
+      --notes-muted: rgba(235, 230, 255, 0.72);
+      --notes-accent: #8B8BFF;
+      --notes-border: rgba(200, 194, 255, 0.2);
+
+      --stamp: #8B8BFF;
+    }
+
     * {
       box-sizing: border-box;
     }
@@ -320,9 +345,28 @@
     }
 
     [data-edition="elaris"] .block-a,
-    [data-edition="elaris"] .notes-band {
+    [data-edition="elaris"] .notes-band,
+    [data-edition="ripple"] .block-a,
+    [data-edition="ripple"] .notes-band {
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
+    }
+
+    .ripple-video {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      opacity: 0;
+      filter: brightness(0.62) saturate(1.06);
+      transition: opacity 380ms var(--ease);
+    }
+
+    [data-edition="ripple"] .ripple-video {
+      opacity: 1;
     }
 
     .container {
@@ -434,6 +478,9 @@
     .swatch[data-set="dusk"] { background: #C8B8F8; }
     .swatch[data-set="elaris"] {
       background: radial-gradient(circle at 68% 60%, #d6e4f2 0%, #6a9bd8 28%, #1d4aa8 58%, #02030a 100%);
+    }
+    .swatch[data-set="ripple"] {
+      background: radial-gradient(circle at 50% 50%, #D8D4FF 0%, #7C7AF0 34%, #471449 70%, #0E0418 100%);
     }
 
     /* Hero */
@@ -778,11 +825,11 @@
       }
       .swatches {
         order: 1;
-        gap: 6px;
+        gap: 5px;
       }
       .swatch {
-        width: 14px;
-        height: 14px;
+        width: 13px;
+        height: 13px;
       }
       .clock {
         order: 2;
@@ -843,6 +890,9 @@
 <body>
   <main class="atoll-sheet" id="sheet" data-edition="tide">
     <canvas class="elaris-canvas" id="elarisCanvas" aria-hidden="true"></canvas>
+    <video class="ripple-video" id="rippleVideo" muted loop playsinline preload="none" poster="assets/video/elaris-222-poster.jpg" aria-hidden="true">
+      <source src="assets/video/elaris-222.mp4" type="video/mp4" />
+    </video>
     <div class="container">
       <header class="topbar">
         <a class="brand" href="#top" aria-label="atoll.quest home">
@@ -860,6 +910,7 @@
             <button class="swatch" data-set="midnight" aria-label="Midnight print edition" aria-pressed="false" title="Midnight"></button>
             <button class="swatch" data-set="daylight" aria-label="Daylight print edition" aria-pressed="false" title="Daylight"></button>
             <button class="swatch" data-set="elaris" aria-label="Elaris study edition" aria-pressed="false" title="Elaris"></button>
+            <button class="swatch" data-set="ripple" aria-label="Ripple study edition" aria-pressed="false" title="Ripple"></button>
           </div>
         </div>
       </header>
@@ -968,7 +1019,8 @@
       { id: "dusk", label: { en: "dusk", tr: "alaca" }, color: "#C8B8F8", atollHero: "assets/images/atoll-hero-dark.png", atollFoot: "assets/images/atoll-mark-dark.png", coralCard: "assets/images/coral-red-transparent.png" },
       { id: "midnight", label: { en: "midnight", tr: "gece" }, color: "#000000", atollHero: "assets/images/atoll-hero-light.png", atollFoot: "assets/images/atoll-mark-light.png", coralCard: "assets/images/coral-black-transparent.png" },
       { id: "daylight", label: { en: "daylight", tr: "kâğıt" }, color: "#F3ECDA", atollHero: "assets/images/atoll-hero-dark.png", atollFoot: "assets/images/atoll-mark-dark.png", coralCard: "assets/images/coral-black-transparent.png" },
-      { id: "elaris", label: { en: "elaris", tr: "elaris" }, color: "#02030a", atollHero: "assets/images/atoll-hero-light.png", atollFoot: "assets/images/atoll-mark-light.png", coralCard: "assets/images/coral-black-transparent.png" }
+      { id: "elaris", label: { en: "elaris", tr: "elaris" }, color: "#02030a", atollHero: "assets/images/atoll-hero-light.png", atollFoot: "assets/images/atoll-mark-light.png", coralCard: "assets/images/coral-black-transparent.png" },
+      { id: "ripple", label: { en: "ripple", tr: "dalga" }, color: "#0B0416", atollHero: "assets/images/atoll-hero-light.png", atollFoot: "assets/images/atoll-mark-light.png", coralCard: "assets/images/coral-black-transparent.png" }
     ];
 
     const COPY = {
@@ -1021,6 +1073,8 @@
     const editionLabel = document.getElementById("editionLabel");
     const swatches = Array.from(document.querySelectorAll(".swatch"));
     const clockEl = document.getElementById("clock");
+    const rippleVideo = document.getElementById("rippleVideo");
+    const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let index = 0;
     let lang = "en";
@@ -1046,6 +1100,13 @@
         elarisRenderer.start();
       } else {
         elarisRenderer.stop();
+      }
+      if (rippleVideo) {
+        if (ed.id === "ripple" && !prefersReducedMotion) {
+          rippleVideo.play().catch(() => {});
+        } else {
+          rippleVideo.pause();
+        }
       }
     }
 
