@@ -75,29 +75,29 @@
       --stamp: #6a9bd8;
     }
 
-    [data-edition="contour"] {
-      --sheet: #140B17;
-      --ink: #F5EFF8;
-      --ink-muted: rgba(226, 214, 234, 0.76);
-      --rule: rgba(226, 214, 234, 0.22);
+    [data-edition="blush"] {
+      --sheet: #190612;
+      --ink: #FFF4F9;
+      --ink-muted: rgba(255, 224, 240, 0.78);
+      --rule: rgba(255, 206, 232, 0.22);
 
-      --block-a-bg: rgba(22, 12, 26, 0.72);
-      --block-a-ink: #F5EFF8;
-      --block-a-muted: rgba(226, 214, 234, 0.8);
-      --block-a-border: rgba(221, 208, 228, 0.22);
+      --block-a-bg: rgba(42, 10, 28, 0.62);
+      --block-a-ink: #FFF4F9;
+      --block-a-muted: rgba(255, 224, 240, 0.8);
+      --block-a-border: rgba(255, 190, 224, 0.24);
 
-      --block-b-bg: rgba(226, 214, 234, 0.93);
-      --block-b-ink: #160C1A;
-      --block-b-muted: rgba(22, 12, 26, 0.74);
+      --block-b-bg: rgba(255, 236, 246, 0.93);
+      --block-b-ink: #220616;
+      --block-b-muted: rgba(34, 6, 22, 0.74);
       --block-b-border: transparent;
 
-      --notes-bg: rgba(18, 9, 22, 0.76);
-      --notes-ink: #F5EFF8;
-      --notes-muted: rgba(226, 214, 234, 0.72);
-      --notes-accent: #DDD0E4;
-      --notes-border: rgba(221, 208, 228, 0.2);
+      --notes-bg: rgba(26, 6, 18, 0.72);
+      --notes-ink: #FFF4F9;
+      --notes-muted: rgba(255, 224, 240, 0.72);
+      --notes-accent: #FF8DC7;
+      --notes-border: rgba(255, 190, 224, 0.2);
 
-      --stamp: #DDD0E4;
+      --stamp: #FF8DC7;
     }
 
     [data-edition="ripple"] {
@@ -212,6 +212,7 @@
     }
 
     [data-edition="elaris"] .elaris-canvas,
+    [data-edition="blush"] .elaris-canvas,
     [data-edition="coral"] .elaris-canvas,
     [data-edition="sunlit"] .elaris-canvas {
       opacity: 1;
@@ -219,8 +220,8 @@
 
     [data-edition="elaris"] .block-a,
     [data-edition="elaris"] .notes-band,
-    [data-edition="contour"] .block-a,
-    [data-edition="contour"] .notes-band,
+    [data-edition="blush"] .block-a,
+    [data-edition="blush"] .notes-band,
     [data-edition="ripple"] .block-a,
     [data-edition="ripple"] .notes-band,
     [data-edition="coral"] .block-a,
@@ -247,12 +248,7 @@
       filter: brightness(0.62) saturate(1.06);
     }
 
-    .contour-video {
-      filter: brightness(0.44) contrast(1.06);
-    }
-
-    [data-edition="ripple"] .ripple-video,
-    [data-edition="contour"] .contour-video {
+    [data-edition="ripple"] .ripple-video {
       opacity: 1;
     }
 
@@ -359,8 +355,8 @@
     .swatch[data-set="elaris"] {
       background: radial-gradient(circle at 68% 60%, #d6e4f2 0%, #6a9bd8 28%, #1d4aa8 58%, #02030a 100%);
     }
-    .swatch[data-set="contour"] {
-      background: repeating-radial-gradient(circle at 42% 45%, #DDD0E4 0 2px, #180E1B 2px 4.5px);
+    .swatch[data-set="blush"] {
+      background: radial-gradient(circle at 60% 38%, #FFE8F3 0%, #FF8DC7 38%, #D93884 72%, #240717 100%);
     }
     .swatch[data-set="ripple"] {
       background: radial-gradient(circle at 50% 50%, #D8D4FF 0%, #7C7AF0 34%, #471449 70%, #0E0418 100%);
@@ -779,9 +775,6 @@
 <body>
   <main class="atoll-sheet" id="sheet" data-edition="elaris">
     <canvas class="elaris-canvas" id="elarisCanvas" aria-hidden="true"></canvas>
-    <video class="bg-video contour-video" id="contourVideo" muted loop playsinline preload="none" poster="assets/video/elaris-4444-poster.jpg" aria-hidden="true">
-      <source src="assets/video/elaris-4444.mp4" type="video/mp4" />
-    </video>
     <video class="bg-video ripple-video" id="rippleVideo" muted loop playsinline preload="none" poster="assets/video/elaris-222-poster.jpg" aria-hidden="true">
       <source src="assets/video/elaris-222.mp4" type="video/mp4" />
     </video>
@@ -795,7 +788,7 @@
           <button class="clock" id="clock" type="button" title="Türkçe için tıkla" aria-label="Switch language to Turkish">Istanbul</button>
           <div class="swatches" role="group" aria-label="Print edition">
             <button class="swatch" data-set="elaris" aria-label="Elaris study edition" aria-pressed="true" title="Elaris"></button>
-            <button class="swatch" data-set="contour" aria-label="Contour study edition" aria-pressed="false" title="Contour"></button>
+            <button class="swatch" data-set="blush" aria-label="Blush pink study edition" aria-pressed="false" title="Blush"></button>
             <button class="swatch" data-set="ripple" aria-label="Ripple study edition" aria-pressed="false" title="Ripple"></button>
             <button class="swatch" data-set="coral" aria-label="Coral reef study edition" aria-pressed="false" title="Coral"></button>
             <button class="swatch" data-set="sunlit" aria-label="Sunlit lagoon study edition" aria-pressed="false" title="Sunlit"></button>
@@ -901,7 +894,7 @@
   <script>
     const EDITIONS = [
       { id: "elaris", label: { en: "elaris", tr: "elaris" }, color: "#02030a", shader: "elaris", atollHero: "assets/images/atoll-hero-light.png", atollFoot: "assets/images/atoll-mark-light.png", coralCard: "assets/images/coral-black-transparent.png" },
-      { id: "contour", label: { en: "contour", tr: "kontur" }, color: "#140B17", atollHero: "assets/images/atoll-hero-light.png", atollFoot: "assets/images/atoll-mark-light.png", coralCard: "assets/images/coral-black-transparent.png" },
+      { id: "blush", label: { en: "blush", tr: "pembe" }, color: "#190612", shader: "blush", atollHero: "assets/images/atoll-hero-light.png", atollFoot: "assets/images/atoll-mark-light.png", coralCard: "assets/images/coral-red-transparent.png" },
       { id: "ripple", label: { en: "ripple", tr: "dalga" }, color: "#0B0416", atollHero: "assets/images/atoll-hero-light.png", atollFoot: "assets/images/atoll-mark-light.png", coralCard: "assets/images/coral-black-transparent.png" },
       { id: "coral", label: { en: "coral", tr: "mercan" }, color: "#120508", shader: "coral", atollHero: "assets/images/atoll-hero-light.png", atollFoot: "assets/images/atoll-mark-light.png", coralCard: "assets/images/coral-red-transparent.png" },
       { id: "sunlit", label: { en: "sunlit", tr: "gün ışığı" }, color: "#F3E8CE", shader: "sunlit", atollHero: "assets/images/atoll-hero-dark.png", atollFoot: "assets/images/atoll-mark-dark.png", coralCard: "assets/images/coral-black-transparent.png" }
@@ -957,7 +950,6 @@
     const editionLabel = document.getElementById("editionLabel");
     const swatches = Array.from(document.querySelectorAll(".swatch"));
     const clockEl = document.getElementById("clock");
-    const contourVideo = document.getElementById("contourVideo");
     const rippleVideo = document.getElementById("rippleVideo");
     const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -985,13 +977,6 @@
         shaderStage.start(ed.shader);
       } else {
         shaderStage.stop();
-      }
-      if (contourVideo) {
-        if (ed.id === "contour" && !prefersReducedMotion) {
-          contourVideo.play().catch(() => {});
-        } else {
-          contourVideo.pause();
-        }
       }
       if (rippleVideo) {
         if (ed.id === "ripple" && !prefersReducedMotion) {
@@ -1169,6 +1154,44 @@
             float dCell = hash21(floor(gl_FragCoord.xy * 0.5) + 19.3);
             col += vec3(0.84, 0.89, 0.95) * (step(0.9992, dCell) * 0.14);
 
+            gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+          }
+        `,
+        blush: sharedNoise + `
+          void main() {
+            vec2 uv = gl_FragCoord.xy / u_res;
+            vec2 p = vec2(uv.x, 1.0 - uv.y);
+            float aspect = u_res.x / u_res.y;
+            vec2 pa = (p - 0.5) * vec2(aspect, 1.0);
+
+            float phase = (u_time / 7.5) * 6.2831853;
+            vec2 driftA = vec2(cos(phase) * 0.12, sin(phase) * 0.08);
+            vec2 driftB = vec2(sin(phase + 1.4) * 0.14, cos(phase + 0.6) * 0.10);
+
+            vec2 w = pa * 1.7 + vec2(fbm(pa * 1.8 + driftA), fbm(pa * 1.8 - driftB + 2.7)) * 0.85;
+            float silk1 = sin(w.x * 2.8 + w.y * 1.9 + sin(phase) * 1.1) * 0.5 + 0.5;
+            float silk2 = fbm(w * 1.35 + vec2(cos(phase) * 0.3, sin(phase) * 0.3));
+            float orbA = exp(-length(pa - (vec2(0.24, -0.10) + driftA * 0.7)) * 1.35);
+            float orbB = exp(-length(pa - (vec2(-0.26, 0.22) + driftB * 0.7)) * 1.45);
+
+            float field = clamp(silk1 * 0.42 + silk2 * 0.48 + orbA * 0.52 + orbB * 0.38, 0.0, 1.32);
+
+            vec3 bg = vec3(0.098, 0.024, 0.071);       /* #190612 */
+            vec3 cBerry = vec3(0.455, 0.078, 0.282);   /* deep berry */
+            vec3 cHibiscus = vec3(0.910, 0.290, 0.596);/* #E84A98 */
+            vec3 cPetal = vec3(1.000, 0.620, 0.808);   /* #FF9ECE */
+            vec3 cPearl = vec3(1.000, 0.910, 0.953);   /* #FFE8F3 */
+
+            vec3 col = mix(bg, cBerry, smoothstep(0.16, 0.48, field));
+            col = mix(col, cHibiscus, smoothstep(0.40, 0.74, field));
+            col = mix(col, cPetal, smoothstep(0.68, 1.00, field));
+            col = mix(col, cPearl, smoothstep(0.92, 1.24, field));
+
+            float vig = 1.0 - 0.28 * dot(p - 0.5, p - 0.5) * 2.2;
+            col *= clamp(vig, 0.0, 1.0);
+
+            /* Static rose film grain */
+            col += (hash21(floor(gl_FragCoord.xy)) - 0.5) * 0.062;
             gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
           }
         `,
