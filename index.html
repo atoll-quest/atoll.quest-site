@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>atoll.quest — Mercan</title>
   <meta name="description" content="A small sunlit island on the internet. Mercan — vibe-coding small web tools, collecting type, taking the long way around." />
-  <meta name="theme-color" content="#02030a" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta property="og:title" content="atoll.quest — Mercan" />
   <meta property="og:description" content="A small sunlit island on the internet. Building small things, collecting type, taking the long way around." />
   <meta property="og:type" content="website" />
@@ -179,10 +179,19 @@
       box-sizing: border-box;
     }
 
-    html, body {
+    html {
       margin: 0;
       padding: 0;
       min-height: 100%;
+      background: var(--sheet);
+    }
+
+    body {
+      position: relative;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: 100lvh;
       background: var(--sheet);
       overscroll-behavior-y: none;
       font-family: var(--font-sans);
@@ -194,7 +203,7 @@
       position: relative;
       z-index: 1;
       min-height: 100vh;
-      min-height: 100dvh;
+      min-height: 100lvh;
       background: transparent;
       color: var(--ink);
       border-radius: var(--radius, 0px);
@@ -202,11 +211,8 @@
     }
 
     .bg-stage {
-      position: fixed;
-      top: -80px;
-      right: -2px;
-      bottom: -80px;
-      left: -2px;
+      position: absolute;
+      inset: 0;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
@@ -1338,10 +1344,10 @@
       const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
         const rect = canvas.getBoundingClientRect();
         const w = Math.max(1, Math.floor((rect.width || window.innerWidth) * dpr));
-        const h = Math.max(1, Math.floor((rect.height || window.innerHeight) * dpr));
+        const h = Math.max(1, Math.floor((rect.height || document.documentElement.scrollHeight || window.innerHeight) * dpr));
         if (canvas.width !== w || canvas.height !== h) {
           canvas.width = w;
           canvas.height = h;
