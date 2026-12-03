@@ -219,6 +219,31 @@
       --stamp: #F95A46;
     }
 
+    [data-edition="elaris"] {
+      --sheet: #02030a;
+      --ink: #EAF1FA;
+      --ink-muted: rgba(214, 228, 242, 0.72);
+      --rule: rgba(214, 228, 242, 0.18);
+
+      --block-a-bg: rgba(10, 26, 62, 0.58);
+      --block-a-ink: #EAF1FA;
+      --block-a-muted: rgba(214, 228, 242, 0.78);
+      --block-a-border: rgba(214, 228, 242, 0.18);
+
+      --block-b-bg: rgba(214, 228, 242, 0.92);
+      --block-b-ink: #07122a;
+      --block-b-muted: rgba(7, 18, 42, 0.74);
+      --block-b-border: transparent;
+
+      --notes-bg: rgba(4, 9, 24, 0.64);
+      --notes-ink: #EAF1FA;
+      --notes-muted: rgba(214, 228, 242, 0.68);
+      --notes-accent: #6a9bd8;
+      --notes-border: rgba(214, 228, 242, 0.16);
+
+      --stamp: #6a9bd8;
+    }
+
     * {
       box-sizing: border-box;
     }
@@ -274,6 +299,30 @@
 
     [data-edition="daylight"].atoll-sheet::after {
       opacity: 0.09;
+    }
+
+    .elaris-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 380ms var(--ease);
+      background:
+        radial-gradient(circle at 72% 63%, rgba(214, 228, 242, 0.42) 0%, rgba(106, 155, 216, 0.34) 22%, rgba(29, 74, 168, 0.28) 46%, rgba(10, 26, 62, 0.2) 68%, transparent 100%),
+        linear-gradient(180deg, #02030a 0%, #0a1a3e 65%, #02030a 100%);
+    }
+
+    [data-edition="elaris"] .elaris-canvas {
+      opacity: 1;
+    }
+
+    [data-edition="elaris"] .block-a,
+    [data-edition="elaris"] .notes-band {
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
     }
 
     .container {
@@ -383,6 +432,9 @@
     .swatch[data-set="reef"] { background: #F95A46; }
     .swatch[data-set="tide"] { background: #1D4ED8; }
     .swatch[data-set="dusk"] { background: #C8B8F8; }
+    .swatch[data-set="elaris"] {
+      background: radial-gradient(circle at 68% 60%, #d6e4f2 0%, #6a9bd8 28%, #1d4aa8 58%, #02030a 100%);
+    }
 
     /* Hero */
     .hero {
@@ -790,6 +842,7 @@
 </head>
 <body>
   <main class="atoll-sheet" id="sheet" data-edition="tide">
+    <canvas class="elaris-canvas" id="elarisCanvas" aria-hidden="true"></canvas>
     <div class="container">
       <header class="topbar">
         <a class="brand" href="#top" aria-label="atoll.quest home">
@@ -806,6 +859,7 @@
             <button class="swatch" data-set="dusk" aria-label="Dusk print edition" aria-pressed="false" title="Dusk"></button>
             <button class="swatch" data-set="midnight" aria-label="Midnight print edition" aria-pressed="false" title="Midnight"></button>
             <button class="swatch" data-set="daylight" aria-label="Daylight print edition" aria-pressed="false" title="Daylight"></button>
+            <button class="swatch" data-set="elaris" aria-label="Elaris study edition" aria-pressed="false" title="Elaris"></button>
           </div>
         </div>
       </header>
@@ -913,7 +967,8 @@
       { id: "lagoon", label: { en: "lagoon", tr: "lagün" }, color: "#F8DC64", atollHero: "assets/images/atoll-hero-dark.png", atollFoot: "assets/images/atoll-mark-dark.png", coralCard: "assets/images/coral-meadow-transparent.png" },
       { id: "dusk", label: { en: "dusk", tr: "alaca" }, color: "#C8B8F8", atollHero: "assets/images/atoll-hero-dark.png", atollFoot: "assets/images/atoll-mark-dark.png", coralCard: "assets/images/coral-red-transparent.png" },
       { id: "midnight", label: { en: "midnight", tr: "gece" }, color: "#000000", atollHero: "assets/images/atoll-hero-light.png", atollFoot: "assets/images/atoll-mark-light.png", coralCard: "assets/images/coral-black-transparent.png" },
-      { id: "daylight", label: { en: "daylight", tr: "kâğıt" }, color: "#F3ECDA", atollHero: "assets/images/atoll-hero-dark.png", atollFoot: "assets/images/atoll-mark-dark.png", coralCard: "assets/images/coral-black-transparent.png" }
+      { id: "daylight", label: { en: "daylight", tr: "kâğıt" }, color: "#F3ECDA", atollHero: "assets/images/atoll-hero-dark.png", atollFoot: "assets/images/atoll-mark-dark.png", coralCard: "assets/images/coral-black-transparent.png" },
+      { id: "elaris", label: { en: "elaris", tr: "elaris" }, color: "#02030a", atollHero: "assets/images/atoll-hero-light.png", atollFoot: "assets/images/atoll-mark-light.png", coralCard: "assets/images/coral-black-transparent.png" }
     ];
 
     const COPY = {
@@ -987,6 +1042,11 @@
       swatches.forEach((btn) => {
         btn.setAttribute("aria-pressed", String(btn.dataset.set === ed.id));
       });
+      if (ed.id === "elaris") {
+        elarisRenderer.start();
+      } else {
+        elarisRenderer.stop();
+      }
     }
 
     function applyLanguage(nextLang) {
@@ -1041,6 +1101,211 @@
     }
     updateClock();
     setInterval(updateClock, 30000);
+
+    /* Elaris Studio Study — Midnight (seed 913546693, 6s looping drift) */
+    const elarisRenderer = (() => {
+      const canvas = document.getElementById("elarisCanvas");
+      if (!canvas) return { start() {}, stop() {} };
+      const gl = canvas.getContext("webgl", { alpha: false, antialias: false, depth: false, preserveDrawingBuffer: false });
+      if (!gl) return { start() {}, stop() {} };
+
+      const vertSrc = `
+        attribute vec2 a_pos;
+        void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }
+      `;
+
+      const fragSrc = `
+        precision highp float;
+        uniform vec2 u_res;
+        uniform float u_time;
+
+        float hash21(vec2 p) {
+          p = fract(p * vec2(234.34, 435.345) + 0.193546693);
+          p += dot(p, p + 34.23);
+          return fract(p.x * p.y);
+        }
+
+        float noise(vec2 p) {
+          vec2 i = floor(p);
+          vec2 f = fract(p);
+          f = f * f * (3.0 - 2.0 * f);
+          float a = hash21(i);
+          float b = hash21(i + vec2(1.0, 0.0));
+          float c = hash21(i + vec2(0.0, 1.0));
+          float d = hash21(i + vec2(1.0, 1.0));
+          return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+        }
+
+        float fbm(vec2 p) {
+          float v = 0.0;
+          float a = 0.5;
+          mat2 m = mat2(0.8, 0.6, -0.6, 0.8);
+          for (int i = 0; i < 4; i++) {
+            v += a * noise(p);
+            p = m * p * 2.02;
+            a *= 0.5;
+          }
+          return v;
+        }
+
+        mat2 rot(float a) {
+          float s = sin(a), c = cos(a);
+          return mat2(c, -s, s, c);
+        }
+
+        void main() {
+          vec2 uv = gl_FragCoord.xy / u_res;
+          vec2 p = vec2(uv.x, 1.0 - uv.y);
+          float aspect = u_res.x / u_res.y;
+          vec2 pa = (p - 0.5) * vec2(aspect, 1.0);
+
+          /* Seamless 6s drift loop (amount: 0.6, flow: 0.85) */
+          float phase = (u_time / 6.0) * 6.2831853;
+          vec2 driftA = vec2(cos(phase) * 0.055, sin(phase) * 0.042);
+          vec2 driftB = vec2(sin(phase + 1.1) * 0.068, cos(phase * 1.0 + 0.4) * 0.048);
+
+          /* Organic distortion (distortion: 0.23) */
+          vec2 warpUv = pa * 2.1 + vec2(cos(phase) * 0.16, sin(phase) * 0.16);
+          float n1 = fbm(warpUv);
+          float n2 = fbm(warpUv + vec2(3.7, 1.9));
+          vec2 warped = pa + (vec2(n1, n2) - 0.5) * 0.23;
+
+          /* Two overlapping luminous bodies (lightX: 0.72, lightY: 0.63, bodySize: 0.33, overlap: 0.47, rotation: 26deg) */
+          vec2 center = (vec2(0.72, 0.63) - 0.5) * vec2(aspect, 1.0);
+          mat2 bodyRot = rot(radians(26.0));
+          vec2 off = bodyRot * vec2(0.145, 0.0);
+
+          vec2 c1 = center - off * 0.65 + driftA;
+          vec2 c2 = center + off * 0.75 + driftB;
+
+          float d1 = length((warped - c1) / vec2(0.36, 0.32));
+          float d2 = length((warped - c2) / vec2(0.31, 0.38));
+
+          /* Soft radial diffusion + glow (softness: 1.0, falloff: 0.85, diffusion: 0.85, glow: 0.72) */
+          float b1 = exp(-pow(d1, 1.55) * 1.45);
+          float b2 = exp(-pow(d2, 1.45) * 1.65);
+          float halo = exp(-length(warped - center - driftA * 0.5) * 1.25) * 0.72;
+
+          /* Directional streak (streak: 0.55, lightDirection: -15deg) */
+          vec2 sPos = rot(radians(-15.0)) * (warped - center - driftA * 0.4);
+          float streak = exp(-abs(sPos.y) * 5.2) * exp(-abs(sPos.x) * 1.05) * 0.55;
+
+          float field = clamp(b1 * 0.82 + b2 * 0.74 + halo * 0.45 + streak * 0.65, 0.0, 1.35);
+
+          /* Palette from Elaris Studio Study.json */
+          vec3 bg = vec3(0.008, 0.012, 0.039);       /* #02030a */
+          vec3 cDeep = vec3(0.039, 0.102, 0.243);    /* #0a1a3e */
+          vec3 cRoyal = vec3(0.114, 0.290, 0.659);   /* #1d4aa8 */
+          vec3 cAccent = vec3(0.357, 0.525, 0.847);  /* #5b86d8 */
+          vec3 cSky = vec3(0.416, 0.608, 0.847);     /* #6a9bd8 */
+          vec3 cHigh = vec3(0.839, 0.894, 0.949);    /* #d6e4f2 */
+
+          /* Subtle base linear gradient (gradientRotation: 90) */
+          vec3 col = mix(bg, cDeep * 0.55, smoothstep(0.0, 1.0, p.y) * 0.55);
+          col = mix(col, cDeep, smoothstep(0.05, 0.34, field));
+          col = mix(col, cRoyal, smoothstep(0.24, 0.62, field));
+          col = mix(col, cAccent, smoothstep(0.50, 0.82, field));
+          col = mix(col, cSky, smoothstep(0.68, 0.98, field));
+          col = mix(col, cHigh, smoothstep(0.88, 1.24, field));
+
+          /* Contrast 1.05 */
+          col = (col - 0.5) * 1.05 + 0.5;
+
+          /* Vignette 0.25 */
+          float vig = 1.0 - 0.25 * dot(p - 0.5, p - 0.5) * 2.4;
+          col *= clamp(vig, 0.0, 1.0);
+
+          /* Static film grain (grain: 0.8, grainShadow: 0.8, grainMid: 1.0, grainHigh: 0.35, animation.grain: false) */
+          float luma = dot(col, vec3(0.299, 0.587, 0.114));
+          float gWeight = mix(0.8, 1.0, smoothstep(0.0, 0.5, luma));
+          gWeight = mix(gWeight, 0.35, smoothstep(0.5, 1.0, luma));
+          float g = (hash21(floor(gl_FragCoord.xy)) - 0.5) * 0.085 * 0.8 * gWeight;
+          col += g;
+
+          /* Subtle static dust (dust: 0.1) */
+          float dCell = hash21(floor(gl_FragCoord.xy * 0.5) + 19.3);
+          float dust = step(0.9992, dCell) * 0.14;
+          col += vec3(0.84, 0.89, 0.95) * dust;
+
+          gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+        }
+      `;
+
+      function compile(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return s;
+      }
+
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, vertSrc));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fragSrc));
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return { start() {}, stop() {} };
+      gl.useProgram(prog);
+
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      const posLoc = gl.getAttribLocation(prog, "a_pos");
+      gl.enableVertexAttribArray(posLoc);
+      gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+      const resLoc = gl.getUniformLocation(prog, "u_res");
+      const timeLoc = gl.getUniformLocation(prog, "u_time");
+
+      let rafId = null;
+      let startMs = 0;
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const w = Math.max(1, Math.floor(window.innerWidth * dpr));
+        const h = Math.max(1, Math.floor(window.innerHeight * dpr));
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+          gl.viewport(0, 0, w, h);
+        }
+      }
+
+      function draw(now) {
+        resize();
+        const t = reducedMotion ? 0 : ((now - startMs) / 1000) % 6.0;
+        gl.uniform2f(resLoc, canvas.width, canvas.height);
+        gl.uniform1f(timeLoc, t);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        if (!reducedMotion && rafId !== null) {
+          rafId = requestAnimationFrame(draw);
+        }
+      }
+
+      window.addEventListener("resize", () => {
+        if (rafId !== null || sheet.getAttribute("data-edition") === "elaris") {
+          resize();
+          if (reducedMotion) draw(performance.now());
+        }
+      });
+
+      return {
+        start() {
+          if (rafId !== null) return;
+          startMs = performance.now();
+          if (reducedMotion) {
+            draw(startMs);
+          } else {
+            rafId = requestAnimationFrame(draw);
+          }
+        },
+        stop() {
+          if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        }
+      };
+    })();
   </script>
 </body>
 </html>
