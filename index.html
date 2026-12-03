@@ -75,29 +75,29 @@
       --stamp: #6a9bd8;
     }
 
-    [data-edition="ember"] {
-      --sheet: #050103;
-      --ink: #FFF4F4;
-      --ink-muted: rgba(255, 224, 226, 0.78);
-      --rule: rgba(255, 196, 202, 0.22);
+    [data-edition="contour"] {
+      --sheet: #140B17;
+      --ink: #F5EFF8;
+      --ink-muted: rgba(226, 214, 234, 0.76);
+      --rule: rgba(226, 214, 234, 0.22);
 
-      --block-a-bg: rgba(24, 4, 9, 0.7);
-      --block-a-ink: #FFF4F4;
-      --block-a-muted: rgba(255, 224, 226, 0.8);
-      --block-a-border: rgba(255, 110, 130, 0.24);
+      --block-a-bg: rgba(22, 12, 26, 0.72);
+      --block-a-ink: #F5EFF8;
+      --block-a-muted: rgba(226, 214, 234, 0.8);
+      --block-a-border: rgba(221, 208, 228, 0.22);
 
-      --block-b-bg: rgba(255, 240, 240, 0.93);
-      --block-b-ink: #180308;
-      --block-b-muted: rgba(24, 3, 8, 0.74);
+      --block-b-bg: rgba(226, 214, 234, 0.93);
+      --block-b-ink: #160C1A;
+      --block-b-muted: rgba(22, 12, 26, 0.74);
       --block-b-border: transparent;
 
-      --notes-bg: rgba(16, 2, 6, 0.74);
-      --notes-ink: #FFF4F4;
-      --notes-muted: rgba(255, 224, 226, 0.72);
-      --notes-accent: #FF3B5C;
-      --notes-border: rgba(255, 110, 130, 0.2);
+      --notes-bg: rgba(18, 9, 22, 0.76);
+      --notes-ink: #F5EFF8;
+      --notes-muted: rgba(226, 214, 234, 0.72);
+      --notes-accent: #DDD0E4;
+      --notes-border: rgba(221, 208, 228, 0.2);
 
-      --stamp: #FF3B5C;
+      --stamp: #DDD0E4;
     }
 
     [data-edition="ripple"] {
@@ -227,8 +227,8 @@
 
     [data-edition="elaris"] .block-a,
     [data-edition="elaris"] .notes-band,
-    [data-edition="ember"] .block-a,
-    [data-edition="ember"] .notes-band,
+    [data-edition="contour"] .block-a,
+    [data-edition="contour"] .notes-band,
     [data-edition="ripple"] .block-a,
     [data-edition="ripple"] .notes-band {
       backdrop-filter: blur(18px);
@@ -251,12 +251,12 @@
       filter: brightness(0.62) saturate(1.06);
     }
 
-    .ember-video {
-      filter: brightness(0.58) contrast(1.06);
+    .contour-video {
+      filter: brightness(0.44) contrast(1.06);
     }
 
     [data-edition="ripple"] .ripple-video,
-    [data-edition="ember"] .ember-video {
+    [data-edition="contour"] .contour-video {
       opacity: 1;
     }
 
@@ -363,8 +363,8 @@
     .swatch[data-set="elaris"] {
       background: radial-gradient(circle at 68% 60%, #d6e4f2 0%, #6a9bd8 28%, #1d4aa8 58%, #02030a 100%);
     }
-    .swatch[data-set="ember"] {
-      background: radial-gradient(circle at 38% 42%, #ff3b5c 0%, #c80828 44%, #1a0207 82%, #050103 100%);
+    .swatch[data-set="contour"] {
+      background: repeating-radial-gradient(circle at 42% 45%, #DDD0E4 0 2px, #180E1B 2px 4.5px);
     }
     .swatch[data-set="ripple"] {
       background: radial-gradient(circle at 50% 50%, #D8D4FF 0%, #7C7AF0 34%, #471449 70%, #0E0418 100%);
@@ -778,8 +778,8 @@
 <body>
   <main class="atoll-sheet" id="sheet" data-edition="elaris">
     <canvas class="elaris-canvas" id="elarisCanvas" aria-hidden="true"></canvas>
-    <video class="bg-video ember-video" id="emberVideo" muted loop playsinline preload="none" poster="assets/video/elaris-3333-poster.jpg" aria-hidden="true">
-      <source src="assets/video/elaris-3333.mp4" type="video/mp4" />
+    <video class="bg-video contour-video" id="contourVideo" muted loop playsinline preload="none" poster="assets/video/elaris-4444-poster.jpg" aria-hidden="true">
+      <source src="assets/video/elaris-4444.mp4" type="video/mp4" />
     </video>
     <video class="bg-video ripple-video" id="rippleVideo" muted loop playsinline preload="none" poster="assets/video/elaris-222-poster.jpg" aria-hidden="true">
       <source src="assets/video/elaris-222.mp4" type="video/mp4" />
@@ -794,7 +794,7 @@
           <button class="clock" id="clock" type="button" title="Türkçe için tıkla" aria-label="Switch language to Turkish">Istanbul</button>
           <div class="swatches" role="group" aria-label="Print edition">
             <button class="swatch" data-set="elaris" aria-label="Elaris study edition" aria-pressed="true" title="Elaris"></button>
-            <button class="swatch" data-set="ember" aria-label="Ember study edition" aria-pressed="false" title="Ember"></button>
+            <button class="swatch" data-set="contour" aria-label="Contour study edition" aria-pressed="false" title="Contour"></button>
             <button class="swatch" data-set="ripple" aria-label="Ripple study edition" aria-pressed="false" title="Ripple"></button>
             <button class="swatch" data-set="daylight" aria-label="Daylight paper edition" aria-pressed="false" title="Daylight"></button>
           </div>
@@ -899,7 +899,7 @@
   <script>
     const EDITIONS = [
       { id: "elaris", label: { en: "elaris", tr: "elaris" }, color: "#02030a", atollHero: "assets/images/atoll-hero-light.png", atollFoot: "assets/images/atoll-mark-light.png", coralCard: "assets/images/coral-black-transparent.png" },
-      { id: "ember", label: { en: "ember", tr: "kor" }, color: "#050103", atollHero: "assets/images/atoll-hero-light.png", atollFoot: "assets/images/atoll-mark-light.png", coralCard: "assets/images/coral-red-transparent.png" },
+      { id: "contour", label: { en: "contour", tr: "kontur" }, color: "#140B17", atollHero: "assets/images/atoll-hero-light.png", atollFoot: "assets/images/atoll-mark-light.png", coralCard: "assets/images/coral-black-transparent.png" },
       { id: "ripple", label: { en: "ripple", tr: "dalga" }, color: "#0B0416", atollHero: "assets/images/atoll-hero-light.png", atollFoot: "assets/images/atoll-mark-light.png", coralCard: "assets/images/coral-black-transparent.png" },
       { id: "daylight", label: { en: "daylight", tr: "kâğıt" }, color: "#F3ECDA", atollHero: "assets/images/atoll-hero-dark.png", atollFoot: "assets/images/atoll-mark-dark.png", coralCard: "assets/images/coral-black-transparent.png" }
     ];
@@ -954,7 +954,7 @@
     const editionLabel = document.getElementById("editionLabel");
     const swatches = Array.from(document.querySelectorAll(".swatch"));
     const clockEl = document.getElementById("clock");
-    const emberVideo = document.getElementById("emberVideo");
+    const contourVideo = document.getElementById("contourVideo");
     const rippleVideo = document.getElementById("rippleVideo");
     const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -983,11 +983,11 @@
       } else {
         elarisRenderer.stop();
       }
-      if (emberVideo) {
-        if (ed.id === "ember" && !prefersReducedMotion) {
-          emberVideo.play().catch(() => {});
+      if (contourVideo) {
+        if (ed.id === "contour" && !prefersReducedMotion) {
+          contourVideo.play().catch(() => {});
         } else {
-          emberVideo.pause();
+          contourVideo.pause();
         }
       }
       if (rippleVideo) {
