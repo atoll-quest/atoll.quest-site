@@ -192,23 +192,33 @@
 
     .atoll-sheet {
       position: relative;
+      z-index: 1;
       min-height: 100vh;
       min-height: 100dvh;
-      background: var(--sheet);
+      background: transparent;
       color: var(--ink);
       border-radius: var(--radius, 0px);
-      transition: background-color 260ms var(--ease), color 260ms var(--ease);
-      overflow-x: hidden;
+      transition: color 260ms var(--ease);
+    }
+
+    .bg-stage {
+      position: fixed;
+      top: -80px;
+      right: -2px;
+      bottom: -80px;
+      left: -2px;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: var(--sheet);
+      transition: background-color 260ms var(--ease);
     }
 
     .elaris-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      height: 100lvh;
-      min-height: 100%;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       display: block;
       pointer-events: none;
       opacity: 0;
@@ -223,6 +233,13 @@
     [data-edition="coral"] .elaris-canvas,
     [data-edition="sunlit"] .elaris-canvas {
       opacity: 1;
+    }
+
+    [data-edition="elaris"] .hero,
+    [data-edition="blush"] .hero,
+    [data-edition="ripple"] .hero,
+    [data-edition="coral"] .hero {
+      text-shadow: 0 1px 18px rgba(2, 6, 20, 0.55);
     }
 
     [data-edition="elaris"] .block-a,
@@ -240,13 +257,10 @@
     }
 
     .bg-video {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      height: 100lvh;
-      min-height: 100%;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       display: block;
       pointer-events: none;
@@ -782,12 +796,14 @@
     }
   </style>
 </head>
-<body>
-  <main class="atoll-sheet" id="sheet" data-edition="elaris">
-    <canvas class="elaris-canvas" id="elarisCanvas" aria-hidden="true"></canvas>
-    <video class="bg-video ripple-video" id="rippleVideo" muted loop playsinline preload="none" poster="assets/video/elaris-222-poster.jpg" aria-hidden="true">
+<body data-edition="elaris">
+  <div class="bg-stage" aria-hidden="true">
+    <canvas class="elaris-canvas" id="elarisCanvas"></canvas>
+    <video class="bg-video ripple-video" id="rippleVideo" muted loop playsinline preload="none" poster="assets/video/elaris-222-poster.jpg">
       <source src="assets/video/elaris-222.mp4" type="video/mp4" />
     </video>
+  </div>
+  <main class="atoll-sheet" id="sheet">
     <div class="container">
       <header class="topbar">
         <a class="brand" href="#top" aria-label="atoll.quest home">
@@ -951,7 +967,7 @@
       }
     };
 
-    const sheet = document.getElementById("sheet");
+    const sheet = document.body;
     const themeColorMeta = document.querySelector('meta[name="theme-color"]');
     const atollBtn = document.getElementById("atollBtn");
     const atollHeroImg = document.getElementById("atollHeroImg");
@@ -1151,8 +1167,8 @@
             col = mix(col, cDeep, smoothstep(0.05, 0.34, field));
             col = mix(col, cRoyal, smoothstep(0.24, 0.62, field));
             col = mix(col, cAccent, smoothstep(0.50, 0.82, field));
-            col = mix(col, cSky, smoothstep(0.68, 0.98, field));
-            col = mix(col, cHigh, smoothstep(0.88, 1.24, field));
+            col = mix(col, cSky, smoothstep(0.68, 1.02, field) * 0.85);
+            col = mix(col, cHigh, smoothstep(0.92, 1.32, field) * 0.58);
 
             col = (col - 0.5) * 1.05 + 0.5;
             float vig = 1.0 - 0.25 * dot(p - 0.5, p - 0.5) * 2.4;
