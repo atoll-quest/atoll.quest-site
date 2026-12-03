@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>atoll.quest — Mercan</title>
   <meta name="description" content="A small sunlit island on the internet. Mercan — vibe-coding small web tools, collecting type, taking the long way around." />
-  <meta name="theme-color" content="#1D4ED8" />
+  <meta name="theme-color" content="#02030a" />
   <meta property="og:title" content="atoll.quest — Mercan" />
   <meta property="og:description" content="A small sunlit island on the internet. Building small things, collecting type, taking the long way around." />
   <meta property="og:type" content="website" />
@@ -50,176 +50,7 @@
       --font-mono: "Mona Sans Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-      /* Default Edition: Meadow (exact green from coral-green.jpg) */
-      --sheet: #61AE42;
-      --ink: #111111;
-      --ink-muted: rgba(17, 17, 17, 0.68);
-      --rule: rgba(17, 17, 17, 0.22);
-
-      --block-a-bg: #FAF0B2;
-      --block-a-ink: #111111;
-      --block-a-muted: rgba(17, 17, 17, 0.72);
-      --block-a-border: transparent;
-
-      --block-b-bg: #F6F5F4;
-      --block-b-ink: #111111;
-      --block-b-muted: rgba(17, 17, 17, 0.68);
-      --block-b-border: transparent;
-
-      --notes-bg: #111111;
-      --notes-ink: #F6F5F4;
-      --notes-muted: rgba(246, 245, 244, 0.68);
-      --notes-accent: #FAF0B2;
-
-      --stamp: #F95A46;
-    }
-
-    [data-edition="daylight"] {
-      --sheet: #F3ECDA;
-      --ink: #161412;
-      --ink-muted: rgba(22, 20, 18, 0.66);
-      --rule: rgba(22, 20, 18, 0.16);
-
-      --block-a-bg: #1D4ED8;
-      --block-a-ink: #F6F5F4;
-      --block-a-muted: rgba(246, 245, 244, 0.8);
-      --block-a-border: transparent;
-
-      --block-b-bg: #F95A46;
-      --block-b-ink: #161412;
-      --block-b-muted: rgba(22, 20, 18, 0.78);
-      --block-b-border: transparent;
-
-      --notes-bg: #EFE4C4;
-      --notes-ink: #161412;
-      --notes-muted: rgba(22, 20, 18, 0.68);
-      --notes-accent: #F95A46;
-      --notes-border: rgba(22, 20, 18, 0.14);
-
-      --stamp: #F95A46;
-    }
-
-    [data-edition="midnight"] {
-      --sheet: #000000;
-      --ink: #F5F2EA;
-      --ink-muted: rgba(245, 242, 234, 0.66);
-      --rule: rgba(245, 242, 234, 0.16);
-
-      --block-a-bg: #101010;
-      --block-a-ink: #F5F2EA;
-      --block-a-muted: rgba(245, 242, 234, 0.68);
-      --block-a-border: rgba(245, 242, 234, 0.14);
-
-      --block-b-bg: #F95A46;
-      --block-b-ink: #000000;
-      --block-b-muted: rgba(0, 0, 0, 0.76);
-      --block-b-border: transparent;
-
-      --notes-bg: #0C0C0C;
-      --notes-ink: #F5F2EA;
-      --notes-muted: rgba(245, 242, 234, 0.62);
-      --notes-accent: #F95A46;
-
-      --stamp: #F95A46;
-    }
-
-    [data-edition="lagoon"] {
-      --sheet: #F8DC64;
-      --ink: #111111;
-      --ink-muted: rgba(17, 17, 17, 0.68);
-      --rule: rgba(17, 17, 17, 0.2);
-
-      --block-a-bg: #1D4ED8;
-      --block-a-ink: #F6F5F4;
-      --block-a-muted: rgba(246, 245, 244, 0.8);
-      --block-a-border: transparent;
-
-      --block-b-bg: #61AE42;
-      --block-b-ink: #111111;
-      --block-b-muted: rgba(17, 17, 17, 0.74);
-      --block-b-border: transparent;
-
-      --notes-bg: #F95A46;
-      --notes-ink: #111111;
-      --notes-muted: rgba(17, 17, 17, 0.74);
-      --notes-accent: #F8DC64;
-
-      --stamp: #1D4ED8;
-    }
-
-    [data-edition="reef"] {
-      --sheet: #F95A46;
-      --ink: #111111;
-      --ink-muted: rgba(17, 17, 17, 0.7);
-      --rule: rgba(17, 17, 17, 0.2);
-
-      --block-a-bg: #FAF0B2;
-      --block-a-ink: #111111;
-      --block-a-muted: rgba(17, 17, 17, 0.74);
-      --block-a-border: transparent;
-
-      --block-b-bg: #111111;
-      --block-b-ink: #FAF0B2;
-      --block-b-muted: rgba(250, 240, 178, 0.76);
-      --block-b-border: transparent;
-
-      --notes-bg: #F6F5F4;
-      --notes-ink: #111111;
-      --notes-muted: rgba(17, 17, 17, 0.65);
-      --notes-accent: #F95A46;
-
-      --stamp: #111111;
-    }
-
-    [data-edition="tide"] {
-      --sheet: #1D4ED8;
-      --ink: #F6F5F4;
-      --ink-muted: rgba(246, 245, 244, 0.72);
-      --rule: rgba(246, 245, 244, 0.22);
-
-      --block-a-bg: #F8DC64;
-      --block-a-ink: #111111;
-      --block-a-muted: rgba(17, 17, 17, 0.74);
-      --block-a-border: transparent;
-
-      --block-b-bg: #F95A46;
-      --block-b-ink: #111111;
-      --block-b-muted: rgba(17, 17, 17, 0.76);
-      --block-b-border: transparent;
-
-      --notes-bg: #0D2266;
-      --notes-ink: #F6F5F4;
-      --notes-muted: rgba(246, 245, 244, 0.68);
-      --notes-accent: #F8DC64;
-
-      --stamp: #FAF0B2;
-    }
-
-    [data-edition="dusk"] {
-      --sheet: #C8B8F8;
-      --ink: #111111;
-      --ink-muted: rgba(17, 17, 17, 0.68);
-      --rule: rgba(17, 17, 17, 0.18);
-
-      --block-a-bg: #61AE42;
-      --block-a-ink: #111111;
-      --block-a-muted: rgba(17, 17, 17, 0.74);
-      --block-a-border: transparent;
-
-      --block-b-bg: #FAF0B2;
-      --block-b-ink: #111111;
-      --block-b-muted: rgba(17, 17, 17, 0.72);
-      --block-b-border: transparent;
-
-      --notes-bg: #1A1423;
-      --notes-ink: #F6F5F4;
-      --notes-muted: rgba(246, 245, 244, 0.66);
-      --notes-accent: #C8B8F8;
-
-      --stamp: #F95A46;
-    }
-
-    [data-edition="elaris"] {
+      /* Default Edition: Elaris (Midnight study) */
       --sheet: #02030a;
       --ink: #EAF1FA;
       --ink-muted: rgba(214, 228, 242, 0.72);
@@ -242,6 +73,31 @@
       --notes-border: rgba(214, 228, 242, 0.16);
 
       --stamp: #6a9bd8;
+    }
+
+    [data-edition="ember"] {
+      --sheet: #050103;
+      --ink: #FFF4F4;
+      --ink-muted: rgba(255, 224, 226, 0.78);
+      --rule: rgba(255, 196, 202, 0.22);
+
+      --block-a-bg: rgba(24, 4, 9, 0.7);
+      --block-a-ink: #FFF4F4;
+      --block-a-muted: rgba(255, 224, 226, 0.8);
+      --block-a-border: rgba(255, 110, 130, 0.24);
+
+      --block-b-bg: rgba(255, 240, 240, 0.93);
+      --block-b-ink: #180308;
+      --block-b-muted: rgba(24, 3, 8, 0.74);
+      --block-b-border: transparent;
+
+      --notes-bg: rgba(16, 2, 6, 0.74);
+      --notes-ink: #FFF4F4;
+      --notes-muted: rgba(255, 224, 226, 0.72);
+      --notes-accent: #FF3B5C;
+      --notes-border: rgba(255, 110, 130, 0.2);
+
+      --stamp: #FF3B5C;
     }
 
     [data-edition="ripple"] {
@@ -267,6 +123,31 @@
       --notes-border: rgba(200, 194, 255, 0.2);
 
       --stamp: #8B8BFF;
+    }
+
+    [data-edition="daylight"] {
+      --sheet: #F3ECDA;
+      --ink: #161412;
+      --ink-muted: rgba(22, 20, 18, 0.66);
+      --rule: rgba(22, 20, 18, 0.16);
+
+      --block-a-bg: #1D4ED8;
+      --block-a-ink: #F6F5F4;
+      --block-a-muted: rgba(246, 245, 244, 0.8);
+      --block-a-border: transparent;
+
+      --block-b-bg: #F95A46;
+      --block-b-ink: #161412;
+      --block-b-muted: rgba(22, 20, 18, 0.78);
+      --block-b-border: transparent;
+
+      --notes-bg: #EFE4C4;
+      --notes-ink: #161412;
+      --notes-muted: rgba(22, 20, 18, 0.68);
+      --notes-accent: #F95A46;
+      --notes-border: rgba(22, 20, 18, 0.14);
+
+      --stamp: #F95A46;
     }
 
     * {
@@ -346,13 +227,15 @@
 
     [data-edition="elaris"] .block-a,
     [data-edition="elaris"] .notes-band,
+    [data-edition="ember"] .block-a,
+    [data-edition="ember"] .notes-band,
     [data-edition="ripple"] .block-a,
     [data-edition="ripple"] .notes-band {
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
     }
 
-    .ripple-video {
+    .bg-video {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -361,11 +244,19 @@
       display: block;
       pointer-events: none;
       opacity: 0;
-      filter: brightness(0.62) saturate(1.06);
       transition: opacity 380ms var(--ease);
     }
 
-    [data-edition="ripple"] .ripple-video {
+    .ripple-video {
+      filter: brightness(0.62) saturate(1.06);
+    }
+
+    .ember-video {
+      filter: brightness(0.58) contrast(1.06);
+    }
+
+    [data-edition="ripple"] .ripple-video,
+    [data-edition="ember"] .ember-video {
       opacity: 1;
     }
 
@@ -469,19 +360,16 @@
       box-shadow: 0 0 0 2px var(--sheet), 0 0 0 3.5px var(--ink);
     }
 
-    .swatch[data-set="meadow"] { background: #61AE42; }
-    .swatch[data-set="daylight"] { background: #F3ECDA; }
-    .swatch[data-set="midnight"] { background: #111111; }
-    .swatch[data-set="lagoon"] { background: #F8DC64; }
-    .swatch[data-set="reef"] { background: #F95A46; }
-    .swatch[data-set="tide"] { background: #1D4ED8; }
-    .swatch[data-set="dusk"] { background: #C8B8F8; }
     .swatch[data-set="elaris"] {
       background: radial-gradient(circle at 68% 60%, #d6e4f2 0%, #6a9bd8 28%, #1d4aa8 58%, #02030a 100%);
+    }
+    .swatch[data-set="ember"] {
+      background: radial-gradient(circle at 38% 42%, #ff3b5c 0%, #c80828 44%, #1a0207 82%, #050103 100%);
     }
     .swatch[data-set="ripple"] {
       background: radial-gradient(circle at 50% 50%, #D8D4FF 0%, #7C7AF0 34%, #471449 70%, #0E0418 100%);
     }
+    .swatch[data-set="daylight"] { background: #F3ECDA; }
 
     /* Hero */
     .hero {
@@ -825,11 +713,11 @@
       }
       .swatches {
         order: 1;
-        gap: 5px;
+        gap: 8px;
       }
       .swatch {
-        width: 13px;
-        height: 13px;
+        width: 15px;
+        height: 15px;
       }
       .clock {
         order: 2;
@@ -888,9 +776,12 @@
   </style>
 </head>
 <body>
-  <main class="atoll-sheet" id="sheet" data-edition="tide">
+  <main class="atoll-sheet" id="sheet" data-edition="elaris">
     <canvas class="elaris-canvas" id="elarisCanvas" aria-hidden="true"></canvas>
-    <video class="ripple-video" id="rippleVideo" muted loop playsinline preload="none" poster="assets/video/elaris-222-poster.jpg" aria-hidden="true">
+    <video class="bg-video ember-video" id="emberVideo" muted loop playsinline preload="none" poster="assets/video/elaris-3333-poster.jpg" aria-hidden="true">
+      <source src="assets/video/elaris-3333.mp4" type="video/mp4" />
+    </video>
+    <video class="bg-video ripple-video" id="rippleVideo" muted loop playsinline preload="none" poster="assets/video/elaris-222-poster.jpg" aria-hidden="true">
       <source src="assets/video/elaris-222.mp4" type="video/mp4" />
     </video>
     <div class="container">
@@ -902,15 +793,10 @@
         <div class="topbar-right">
           <button class="clock" id="clock" type="button" title="Türkçe için tıkla" aria-label="Switch language to Turkish">Istanbul</button>
           <div class="swatches" role="group" aria-label="Print edition">
-            <button class="swatch" data-set="tide" aria-label="Tide print edition" aria-pressed="true" title="Tide"></button>
-            <button class="swatch" data-set="reef" aria-label="Reef print edition" aria-pressed="false" title="Reef"></button>
-            <button class="swatch" data-set="meadow" aria-label="Meadow print edition" aria-pressed="false" title="Meadow"></button>
-            <button class="swatch" data-set="lagoon" aria-label="Lagoon print edition" aria-pressed="false" title="Lagoon"></button>
-            <button class="swatch" data-set="dusk" aria-label="Dusk print edition" aria-pressed="false" title="Dusk"></button>
-            <button class="swatch" data-set="midnight" aria-label="Midnight print edition" aria-pressed="false" title="Midnight"></button>
-            <button class="swatch" data-set="daylight" aria-label="Daylight print edition" aria-pressed="false" title="Daylight"></button>
-            <button class="swatch" data-set="elaris" aria-label="Elaris study edition" aria-pressed="false" title="Elaris"></button>
+            <button class="swatch" data-set="elaris" aria-label="Elaris study edition" aria-pressed="true" title="Elaris"></button>
+            <button class="swatch" data-set="ember" aria-label="Ember study edition" aria-pressed="false" title="Ember"></button>
             <button class="swatch" data-set="ripple" aria-label="Ripple study edition" aria-pressed="false" title="Ripple"></button>
+            <button class="swatch" data-set="daylight" aria-label="Daylight paper edition" aria-pressed="false" title="Daylight"></button>
           </div>
         </div>
       </header>
@@ -933,7 +819,7 @@
           <button class="coral-btn" id="atollBtn" type="button" aria-label="Switch print edition">
             <img class="coral-img" id="atollHeroImg" src="assets/images/atoll-hero-light.png" alt="atoll.quest seal" />
           </button>
-          <span class="coral-caption" id="editionLabel">tap the atoll — tide</span>
+          <span class="coral-caption" id="editionLabel">tap the atoll — elaris</span>
         </div>
       </section>
 
@@ -1012,15 +898,10 @@
 
   <script>
     const EDITIONS = [
-      { id: "tide", label: { en: "tide", tr: "gelgit" }, color: "#1D4ED8", atollHero: "assets/images/atoll-hero-light.png", atollFoot: "assets/images/atoll-mark-light.png", coralCard: "assets/images/coral-black-transparent.png" },
-      { id: "reef", label: { en: "reef", tr: "resif" }, color: "#F95A46", atollHero: "assets/images/atoll-hero-dark.png", atollFoot: "assets/images/atoll-mark-dark.png", coralCard: "assets/images/coral-cream-transparent.png" },
-      { id: "meadow", label: { en: "meadow", tr: "çayır" }, color: "#61AE42", atollHero: "assets/images/atoll-hero-dark.png", atollFoot: "assets/images/atoll-mark-dark.png", coralCard: "assets/images/coral-red-transparent.png" },
-      { id: "lagoon", label: { en: "lagoon", tr: "lagün" }, color: "#F8DC64", atollHero: "assets/images/atoll-hero-dark.png", atollFoot: "assets/images/atoll-mark-dark.png", coralCard: "assets/images/coral-meadow-transparent.png" },
-      { id: "dusk", label: { en: "dusk", tr: "alaca" }, color: "#C8B8F8", atollHero: "assets/images/atoll-hero-dark.png", atollFoot: "assets/images/atoll-mark-dark.png", coralCard: "assets/images/coral-red-transparent.png" },
-      { id: "midnight", label: { en: "midnight", tr: "gece" }, color: "#000000", atollHero: "assets/images/atoll-hero-light.png", atollFoot: "assets/images/atoll-mark-light.png", coralCard: "assets/images/coral-black-transparent.png" },
-      { id: "daylight", label: { en: "daylight", tr: "kâğıt" }, color: "#F3ECDA", atollHero: "assets/images/atoll-hero-dark.png", atollFoot: "assets/images/atoll-mark-dark.png", coralCard: "assets/images/coral-black-transparent.png" },
       { id: "elaris", label: { en: "elaris", tr: "elaris" }, color: "#02030a", atollHero: "assets/images/atoll-hero-light.png", atollFoot: "assets/images/atoll-mark-light.png", coralCard: "assets/images/coral-black-transparent.png" },
-      { id: "ripple", label: { en: "ripple", tr: "dalga" }, color: "#0B0416", atollHero: "assets/images/atoll-hero-light.png", atollFoot: "assets/images/atoll-mark-light.png", coralCard: "assets/images/coral-black-transparent.png" }
+      { id: "ember", label: { en: "ember", tr: "kor" }, color: "#050103", atollHero: "assets/images/atoll-hero-light.png", atollFoot: "assets/images/atoll-mark-light.png", coralCard: "assets/images/coral-red-transparent.png" },
+      { id: "ripple", label: { en: "ripple", tr: "dalga" }, color: "#0B0416", atollHero: "assets/images/atoll-hero-light.png", atollFoot: "assets/images/atoll-mark-light.png", coralCard: "assets/images/coral-black-transparent.png" },
+      { id: "daylight", label: { en: "daylight", tr: "kâğıt" }, color: "#F3ECDA", atollHero: "assets/images/atoll-hero-dark.png", atollFoot: "assets/images/atoll-mark-dark.png", coralCard: "assets/images/coral-black-transparent.png" }
     ];
 
     const COPY = {
@@ -1073,6 +954,7 @@
     const editionLabel = document.getElementById("editionLabel");
     const swatches = Array.from(document.querySelectorAll(".swatch"));
     const clockEl = document.getElementById("clock");
+    const emberVideo = document.getElementById("emberVideo");
     const rippleVideo = document.getElementById("rippleVideo");
     const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -1100,6 +982,13 @@
         elarisRenderer.start();
       } else {
         elarisRenderer.stop();
+      }
+      if (emberVideo) {
+        if (ed.id === "ember" && !prefersReducedMotion) {
+          emberVideo.play().catch(() => {});
+        } else {
+          emberVideo.pause();
+        }
       }
       if (rippleVideo) {
         if (ed.id === "ripple" && !prefersReducedMotion) {
@@ -1367,6 +1256,8 @@
         }
       };
     })();
+
+    elarisRenderer.start();
   </script>
 </body>
 </html>
