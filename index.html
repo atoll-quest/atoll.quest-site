@@ -1280,32 +1280,43 @@
             float aspect = u_res.x / u_res.y;
             vec2 pa = (p - 0.5) * vec2(aspect, 1.0);
 
-            float phase = (u_time / 9.0) * 6.2831853;
-            vec2 drift1 = vec2(cos(phase) * 0.14, sin(phase) * 0.10);
-            vec2 drift2 = vec2(sin(phase * 1.0 + 1.8) * 0.16, cos(phase + 0.9) * 0.12);
+            /* Bold, visibly flowing golden-hour lagoon waves (6.5s seamless loop) */
+            float phase = (u_time / 6.5) * 6.2831853;
+            vec2 flowA = vec2(cos(phase) * 0.28, sin(phase) * 0.22);
+            vec2 flowB = vec2(sin(phase + 1.6) * 0.24, cos(phase + 0.7) * 0.26);
 
-            float n1 = fbm(pa * 1.9 + drift1 * 1.4);
-            float n2 = fbm(pa * 2.4 - drift2 * 1.2 + vec2(3.1, 5.4));
-            float caustic = pow(smoothstep(0.38, 0.82, 1.0 - abs(n1 - n2) * 2.6), 1.6);
+            /* Organic domain-warped solar ripples */
+            vec2 q = vec2(
+              fbm(pa * 2.1 + flowA),
+              fbm(pa * 2.1 - flowB + vec2(3.4, 1.8))
+            );
+            vec2 w = pa + (q - 0.5) * 0.58;
 
-            float sunOrb = exp(-length(pa - (vec2(0.28, -0.18) + drift1 * 0.6)) * 1.45);
-            float meadowOrb = exp(-length(pa - (vec2(-0.32, 0.24) + drift2 * 0.6)) * 1.55);
-            float blushOrb = exp(-length(pa - (vec2(0.18, 0.30) - drift1 * 0.5)) * 1.75);
+            /* Sculptural interference bands + concentric sunlit caustics */
+            float r1 = length(w - vec2(0.22 + cos(phase) * 0.14, -0.14 + sin(phase) * 0.12));
+            float r2 = length(w - vec2(-0.24 + sin(phase) * 0.14, 0.22 + cos(phase) * 0.12));
+            float rings = sin(r1 * 13.5 - phase) * 0.5 + 0.5;
+            float bands = sin((w.x * 4.2 - w.y * 2.8) + q.x * 5.2 + sin(phase) * 1.4) * 0.5 + 0.5;
+            float caustic = pow(smoothstep(0.32, 0.92, rings * 0.56 + bands * 0.44), 1.35);
 
-            vec3 paper = vec3(0.953, 0.910, 0.808);   /* #F3E8CE */
-            vec3 gold = vec3(0.973, 0.863, 0.392);    /* #F8DC64 */
-            vec3 sage = vec3(0.675, 0.824, 0.533);    /* sunlit meadow */
-            vec3 blush = vec3(0.980, 0.725, 0.640);   /* soft coral */
-            vec3 highlight = vec3(1.0, 0.980, 0.915);
+            /* Warm amber troughs, vivid butter-gold mids, sunlit cream crests */
+            vec3 cAmber = vec3(0.890, 0.545, 0.125);   /* rich honey amber */
+            vec3 cOchre = vec3(0.955, 0.725, 0.215);   /* warm marigold */
+            vec3 cGold  = vec3(0.973, 0.863, 0.392);   /* #F8DC64 butter yellow */
+            vec3 cLime  = vec3(0.865, 0.905, 0.585);   /* subtle sunlit lagoon tint */
+            vec3 cCream = vec3(1.000, 0.972, 0.865);   /* bright sunlit cream */
 
-            vec3 col = paper;
-            col = mix(col, gold, sunOrb * 0.42 + n1 * 0.16);
-            col = mix(col, sage, meadowOrb * 0.34);
-            col = mix(col, blush, blushOrb * 0.26);
-            col = mix(col, highlight, caustic * 0.34);
+            float lagoonPatch = exp(-r2 * 1.65) * 0.38;
+            vec3 col = mix(cAmber, cOchre, smoothstep(0.08, 0.42, caustic));
+            col = mix(col, cGold, smoothstep(0.34, 0.68, caustic));
+            col = mix(col, cCream, smoothstep(0.66, 0.96, caustic));
+            col = mix(col, cLime, lagoonPatch * (1.0 - caustic * 0.5));
 
-            /* Fine warm cotton paper grain */
-            col += (hash21(floor(gl_FragCoord.xy)) - 0.5) * 0.042;
+            /* Subtle warm paper vignette + static risograph grain */
+            float vig = 1.0 - 0.10 * dot(p - 0.5, p - 0.5) * 1.8;
+            col *= clamp(vig, 0.88, 1.0);
+            col += (hash21(floor(gl_FragCoord.xy)) - 0.5) * 0.055;
+
             gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
           }
         `
